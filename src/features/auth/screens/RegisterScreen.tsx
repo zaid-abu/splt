@@ -104,7 +104,7 @@ export default function RegisterScreen(): JSX.Element {
           render={({ field: { onChange, onBlur, value } }) => (
             <MaterialField
               label="Email"
-              placeholder="hello@splt.app"
+              placeholder="you@example.com"
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"

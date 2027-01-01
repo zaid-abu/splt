@@ -14,7 +14,7 @@ export function useGroupExpenses(groupId: string | undefined) {
 
 export function useUserExpenses(userId: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.expenses,
+    queryKey: queryKeys.userExpenses(userId!),
     queryFn: () => expensesApi.fetchUserExpenses(userId!),
     enabled: !!userId,
   });

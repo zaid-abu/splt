@@ -186,7 +186,7 @@ export default function ForgotPasswordScreen(): JSX.Element {
               render={({ field: { onChange, onBlur, value } }) => (
                 <MaterialField
                   label="Account email"
-                  placeholder="hello@splt.app"
+                  placeholder="you@example.com"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
@@ -213,7 +213,7 @@ export default function ForgotPasswordScreen(): JSX.Element {
               variant="secondary"
               onPress={() => {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.back();
+                router.replace("/(auth)/login");
               }}
             />
           </View>

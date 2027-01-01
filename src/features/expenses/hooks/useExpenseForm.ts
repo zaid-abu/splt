@@ -9,6 +9,7 @@ import {
 } from "@/features/expenses/utils/splits";
 import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import { uploadReceipt } from "@/shared/api/storage";
+import { minorToMajor, parseMinorInput } from "@/features/money/amount";
 
 interface UseExpenseFormProps {
   currentUser: User;
@@ -277,10 +278,19 @@ export function useExpenseForm({
   }, [participants, existingExpense]);
 
   const includedMembers = participants.filter((u) => included[u.id]);
-  const parsedAmount = parseFloat(amount.replace(",", ".")) || 0;
+  const parsedAmount = (() => {
+    try {
+      return minorToMajor(
+        parseMinorInput(amount.replace(",", "."), expenseCurrency),
+        expenseCurrency
+      );
+    } catch {
+      return 0;
+    }
+  })();
   const equalShare = calculateEqualShare(includedMembers, parsedAmount);
 
-  const currentCustomSum = calculateCustomSum(includedMembers, customAmounts);
+  const currentCustomSum = calculateCustomSum(includedMembers, customAmounts, expenseCurrency);
   const remainingCustom = Math.max(0, parsedAmount - currentCustomSum);
 
   const currentPercentSum = calculatePercentSum(includedMembers, customPercentages);
@@ -318,7 +328,8 @@ export function useExpenseForm({
         parsedAmount,
         splitMethod,
         customAmounts,
-        customPercentages
+        customPercentages,
+        expenseCurrency
       );
 
       if (existingExpense) {

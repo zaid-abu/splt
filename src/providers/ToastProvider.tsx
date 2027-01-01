@@ -64,7 +64,7 @@ export function ToastProvider({ children }: { children: ReactNode }): JSX.Elemen
     <ToastContext.Provider value={value}>
       {children}
       <View
-        pointerEvents="box-none"
+        pointerEvents="none"
         style={{
           position: "absolute",
           top: 0,
@@ -85,9 +85,9 @@ export function ToastProvider({ children }: { children: ReactNode }): JSX.Elemen
           {toasts
             .filter((t) => t.options.placement !== "bottom")
             .map((t) => (
-              <React.Fragment key={t.id}>
+              <View key={t.id} pointerEvents="auto">
                 {t.options.component ? t.options.component({ id: t.id, hide }) : null}
-              </React.Fragment>
+              </View>
             ))}
         </View>
         <View
@@ -101,9 +101,9 @@ export function ToastProvider({ children }: { children: ReactNode }): JSX.Elemen
           {toasts
             .filter((t) => t.options.placement === "bottom")
             .map((t) => (
-              <React.Fragment key={t.id}>
+              <View key={t.id} pointerEvents="auto">
                 {t.options.component ? t.options.component({ id: t.id, hide }) : null}
-              </React.Fragment>
+              </View>
             ))}
         </View>
       </View>

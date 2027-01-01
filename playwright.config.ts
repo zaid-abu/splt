@@ -60,7 +60,16 @@ export default defineConfig({
         timeout: 180_000,
         stdout: "ignore",
         stderr: "pipe",
-        env: { ...process.env, CI: "1" },
+        env: {
+          ...process.env,
+          CI: "1",
+          // Public auth flows do not require a live backend, but Expo still
+          // validates these variables while bundling the app.
+          EXPO_PUBLIC_SUPABASE_URL:
+            process.env.EXPO_PUBLIC_SUPABASE_URL ?? "https://e2e-placeholder.supabase.co",
+          EXPO_PUBLIC_SUPABASE_ANON_KEY:
+            process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "e2e-placeholder-anon-key",
+        },
       },
   projects: [
     {

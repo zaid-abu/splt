@@ -1,7 +1,8 @@
 import type { JSX } from "react";
 import { useCallback } from "react";
-import { View, Text, ActivityIndicator } from "react-native";
+import { View, Text, ActivityIndicator, RefreshControl } from "react-native";
 import Animated from "react-native-reanimated";
+import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
 
 import { useFriendsList, type DisplayItem } from "@/features/friends/hooks/useFriendsList";
@@ -41,16 +42,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       >
         Something went wrong
       </Text>
-      <Text
-        onPress={onRetry}
-        style={{
-          fontFamily: "InstrumentSans_600SemiBold",
-          fontSize: 15,
-          color: color.brand,
-        }}
-      >
-        Tap to retry
-      </Text>
+      <MaterialButton label="Try again" variant="secondary" onPress={onRetry} />
     </View>
   );
 }
@@ -80,7 +72,7 @@ export default function PeopleScreen(): JSX.Element {
   const currencyCode = preferredCurrency.code;
 
   const renderItem = useCallback(
-    (item: DisplayItem) => {
+    ({ item }: { item: DisplayItem }) => {
       if (item.kind === "section") {
         return null;
       }
@@ -91,7 +83,7 @@ export default function PeopleScreen(): JSX.Element {
       const subtitle = recentExpense ? recentExpense.title : balance === 0 ? "All settled" : "";
 
       return (
-        <Animated.View key={item.id}>
+        <Animated.View>
           <MoneyRow
             avatar={<AppUserAvatar user={friend} size="sm" />}
             title={friend.name}
@@ -131,7 +123,7 @@ export default function PeopleScreen(): JSX.Element {
   }
 
   return (
-    <MaterialScreen>
+    <MaterialScreen scroll={false}>
       <MaterialTopBar
         title="Friends"
         onBack={() => {
@@ -153,19 +145,28 @@ export default function PeopleScreen(): JSX.Element {
         placeholder="Search by name or email"
       />
 
-      <Eyebrow>Balances</Eyebrow>
-
-      {displayRows.map((item) => renderItem(item))}
-
-      <View style={{ marginTop: 18 }}>
-        <MaterialButton
-          label="Invite a friend"
-          variant="secondary"
-          onPress={() => {
-            router.push("/friend/new");
-          }}
-        />
-      </View>
+      <FlashList
+        style={{ flex: 1 }}
+        data={displayRows}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingBottom: 32 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
+        }
+        ListHeaderComponent={<Eyebrow>Balances</Eyebrow>}
+        ListFooterComponent={
+          <View style={{ marginTop: 18 }}>
+            <MaterialButton
+              label="Invite a friend"
+              variant="secondary"
+              onPress={() => {
+                router.push("/friend/new");
+              }}
+            />
+          </View>
+        }
+        renderItem={renderItem}
+      />
     </MaterialScreen>
   );
 }

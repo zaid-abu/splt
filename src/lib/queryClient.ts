@@ -11,7 +11,9 @@ export const queryClient = new QueryClient({
       refetchOnReconnect: true,
     },
     mutations: {
-      retry: 1, // Usually you only want to retry mutations once, if at all, to prevent duplicate POSTs
+      // Mutations create financial records; retry only when the operation itself
+      // has an idempotency key and the feature opts in explicitly.
+      retry: 0,
     },
   },
 });

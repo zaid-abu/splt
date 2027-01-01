@@ -173,7 +173,7 @@ export default function WelcomeScreen(): JSX.Element {
 
         <View style={{ width: "100%", gap: 10 }}>
           <MaterialButton
-            label="Create an account"
+            label="Create account"
             variant="primary"
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);

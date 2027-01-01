@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import type { ForwardedRef } from "react";
-import { View, TextInput, Text } from "react-native";
+import { Platform, View, TextInput, Text } from "react-native";
 import type { TextInputProps } from "react-native";
 import { useMaterialColors } from "./useMaterial";
 
@@ -10,7 +10,7 @@ type MaterialFieldProps = TextInputProps & {
 };
 
 export const MaterialField = forwardRef(function MaterialField(
-  { label, error, style, ...props }: MaterialFieldProps,
+  { label, error, style, secureTextEntry, ...props }: MaterialFieldProps,
   ref: ForwardedRef<TextInput>
 ) {
   const coral = useMaterialColors();
@@ -31,6 +31,12 @@ export const MaterialField = forwardRef(function MaterialField(
       ) : null}
       <TextInput
         ref={ref}
+        secureTextEntry={secureTextEntry}
+        inputMode={
+          Platform.OS === "web" && secureTextEntry !== undefined && !secureTextEntry
+            ? "text"
+            : props.inputMode
+        }
         placeholderTextColor={coral.muted}
         style={[
           {

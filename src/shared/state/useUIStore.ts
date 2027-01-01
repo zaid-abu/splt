@@ -63,6 +63,7 @@ export interface UIState {
   ) => void;
 
   exchangeRates: Record<string, number>;
+  exchangeRatesUpdatedAt: number | null;
   setExchangeRates: (rates: Record<string, number>) => void;
   fetchExchangeRates: () => Promise<void>;
 
@@ -119,17 +120,41 @@ export const useUIStore = create<UIState>()(
       setCurrency: (currency) => set({ preferredCurrency: currency }),
 
       exchangeRates: FALLBACK_RATES,
-      setExchangeRates: (rates) => set({ exchangeRates: rates }),
+      exchangeRatesUpdatedAt: null,
+      setExchangeRates: (rates) =>
+        set({ exchangeRates: rates, exchangeRatesUpdatedAt: Date.now() }),
 
       fetchExchangeRates: async () => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8_000);
         try {
-          const res = await fetch("https://open.er-api.com/v6/latest/USD");
+          const res = await fetch("https://open.er-api.com/v6/latest/USD", {
+            signal: controller.signal,
+          });
+          if (!res.ok) throw new Error(`Exchange rate request failed: ${res.status}`);
           const data = await res.json();
-          if (data && data.result === "success" && data.rates) {
-            set({ exchangeRates: data.rates });
+          const rates =
+            data && data.result === "success" && data.rates && typeof data.rates === "object"
+              ? data.rates
+              : null;
+          const validRates =
+            rates &&
+            Object.fromEntries(
+              Object.entries(rates).filter(
+                ([code, rate]) =>
+                  /^[A-Z]{3}$/.test(code) &&
+                  typeof rate === "number" &&
+                  Number.isFinite(rate) &&
+                  rate > 0
+              )
+            );
+          if (validRates && validRates.USD === 1) {
+            set({ exchangeRates: validRates, exchangeRatesUpdatedAt: Date.now() });
           }
-        } catch (err) {
-          console.warn("Failed to fetch live rates, using fallbacks:", err);
+        } catch {
+          // Fallback rates remain active when the network is unavailable.
+        } finally {
+          clearTimeout(timeout);
         }
       },
 
@@ -147,6 +172,7 @@ export const useUIStore = create<UIState>()(
       partialize: (state) => ({
         preferredCurrency: state.preferredCurrency,
         exchangeRates: state.exchangeRates,
+        exchangeRatesUpdatedAt: state.exchangeRatesUpdatedAt,
         theme: state.theme,
         reduceMotion: state.reduceMotion,
         notificationPreferences: state.notificationPreferences,

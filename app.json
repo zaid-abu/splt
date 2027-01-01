@@ -17,8 +17,7 @@
         "backgroundColor": "#FFF8F6"
       },
       "predictiveBackGestureEnabled": true,
-      "package": "com.splt.app",
-      "experimentalBlurMethod": "dimezisBlurView"
+      "package": "com.splt.app"
     },
     "plugins": [
       "expo-router",

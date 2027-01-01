@@ -24,6 +24,7 @@ export const queryKeys = {
 
   // Expenses
   expenses: ["expenses"] as const,
+  userExpenses: (userId: string) => ["expenses", "user", userId] as const,
   groupExpenses: (groupId: string) => ["expenses", "group", groupId] as const,
   expenseDetails: (expenseId: string) => ["expenses", expenseId] as const,
 

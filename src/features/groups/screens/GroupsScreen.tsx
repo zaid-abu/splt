@@ -1,5 +1,6 @@
 import type { JSX } from "react";
-import { View, Text, ActivityIndicator } from "react-native";
+import { View, Text, ActivityIndicator, RefreshControl } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { useGroupsList } from "@/features/groups/hooks/useGroupsList";
 import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
@@ -15,12 +16,17 @@ import { useUI } from "@/shared/ui";
 
 export default function GroupsScreen(): JSX.Element {
   const { color } = useUI();
-  const { activeGroups, search, setSearch, isLoading, preferredCurrencyCode, handleGroupPress } =
-    useGroupsList();
-
-  const filtered = search
-    ? activeGroups.filter((g) => g.group.name.toLowerCase().includes(search.toLowerCase()))
-    : activeGroups;
+  const {
+    activeGroups,
+    filtered,
+    search,
+    setSearch,
+    isLoading,
+    preferredCurrencyCode,
+    handleGroupPress,
+    onRefresh,
+    refreshing,
+  } = useGroupsList();
 
   if (isLoading && activeGroups.length === 0) {
     return (
@@ -35,7 +41,7 @@ export default function GroupsScreen(): JSX.Element {
   }
 
   return (
-    <MaterialScreen>
+    <MaterialScreen scroll={false}>
       <MaterialTopBar title="Groups" />
       <ContextBar title="Groups" backTo={{ label: "Home", route: "/home" }} />
       <LargeTitle>Groups</LargeTitle>
@@ -47,16 +53,24 @@ export default function GroupsScreen(): JSX.Element {
         style={{ marginBottom: 16 }}
       />
 
-      {filtered.length === 0 ? (
-        <View style={{ flex: 1, alignItems: "center", justifyContent: "center", minHeight: 200 }}>
-          <Text
-            style={{ fontFamily: "InstrumentSans_400Regular", fontSize: 15, color: color.muted }}
-          >
-            {search ? "No groups match your search" : "No groups yet"}
-          </Text>
-        </View>
-      ) : (
-        filtered.map(({ group, netBalance }) => {
+      <FlashList
+        style={{ flex: 1 }}
+        data={filtered}
+        keyExtractor={({ group }) => group.id}
+        contentContainerStyle={{ paddingBottom: 32 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} />
+        }
+        ListEmptyComponent={
+          <View style={{ alignItems: "center", justifyContent: "center", minHeight: 200 }}>
+            <Text
+              style={{ fontFamily: "InstrumentSans_400Regular", fontSize: 15, color: color.muted }}
+            >
+              {search ? "No groups match your search" : "No groups yet"}
+            </Text>
+          </View>
+        }
+        renderItem={({ item: { group, netBalance } }) => {
           const balanceCopy =
             netBalance > 0
               ? `You're owed ${formatAmount(netBalance, preferredCurrencyCode)}`
@@ -74,8 +88,8 @@ export default function GroupsScreen(): JSX.Element {
               onPress={() => handleGroupPress(group.id)}
             />
           );
-        })
-      )}
+        }}
+      />
     </MaterialScreen>
   );
 }
