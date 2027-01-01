@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { View, ScrollView, Pressable, TextInput, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
-import { GROUP_ICONS } from "@/constants/icons";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { GROUP_ICONS } from "@/shared/config/icons";
 
 function IconShell({
   IconComponent,
@@ -58,7 +58,7 @@ export function GroupIdentitySection({
   onDescriptionChange,
 }: GroupIdentitySectionProps): JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const SelectedIconComponent = (icons as any)[icon] || icons.HelpCircle;
 
   return (

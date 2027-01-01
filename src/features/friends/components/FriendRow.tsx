@@ -2,12 +2,12 @@ import { View, Pressable, Text } from "react-native";
 import { useRouter } from "expo-router";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { useUI } from "@/components/ui";
-import { MoneyRow } from "@/components/coral";
-import { getBalanceCopy } from "@/utils/balance";
-import { formatActivityDate } from "@/utils/date";
-import { SwipeableRow } from "@/components/layout/SwipeableRow";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { useUI } from "@/shared/ui";
+import { MoneyRow } from "@/shared/ui/material";
+import { getBalanceCopy } from "@/shared/lib/balance";
+import { formatActivityDate } from "@/shared/lib/date";
+import { SwipeableRow } from "@/shared/ui/layout/SwipeableRow";
 import type { FriendListItem } from "@/features/friends/hooks/useFriendsList";
 
 interface FriendRowProps {

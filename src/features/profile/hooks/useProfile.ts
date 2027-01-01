@@ -1,15 +1,15 @@
 import { useCallback } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
 import { useSignOut, useDeleteAccount } from "@/features/auth/hooks/useAuthMutations";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore } from "@/shared/state/useUIStore";
 import * as balancesUtil from "@/features/settlements/utils/balances";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { Uniwind } from "uniwind";
-import type { Currency } from "@/types";
+import type { Currency } from "@/shared/model";
 
 export function useProfile() {
   const { currentUser } = useAuth();

@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { queryKeys } from "@/queries/keys";
+import { queryKeys } from "@/shared/query/keys";
 import { expensesApi } from "@/features/expenses/services/api";
-import type { Expense } from "@/types";
+import type { Expense } from "@/shared/model";
 import type { ExpenseMutationInput } from "@/features/money/types";
 
 export function useGroupExpenses(groupId: string | undefined) {

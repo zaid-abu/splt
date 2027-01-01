@@ -4,10 +4,10 @@ import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import * as Haptics from "expo-haptics";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useUserExpenses, useDeleteExpense } from "@/features/expenses/queries/useExpenses";
-import { getCurrencySymbol } from "@/components/ui/AmountDisplay";
-import { useAuth } from "@/context/AppContext";
-import { useAppToast } from "@/hooks/useAppToast";
-import { EXPENSE_CATEGORIES } from "@/types";
+import { getCurrencySymbol } from "@/shared/ui/primitives/AmountDisplay";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { EXPENSE_CATEGORIES } from "@/shared/model";
 
 export function useExpenseDetail(expenseId: string) {
   const router = useRouter();

@@ -1,6 +1,6 @@
-import { supabase } from "@/services/supabase/client";
-import type { Group } from "@/types";
-import { mapGroup, type GroupRow } from "@/services/api/mappers";
+import { supabase } from "@/shared/api/supabase/client";
+import type { Group } from "@/shared/model";
+import { mapGroup, type GroupRow } from "@/shared/api/mappers";
 
 export interface CreateGroupInput {
   clientOperationId: string;

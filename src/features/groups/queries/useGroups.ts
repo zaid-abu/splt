@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { queryKeys } from "@/queries/keys";
+import { queryKeys } from "@/shared/query/keys";
 import { groupsApi } from "@/features/groups/services/api";
 import type { CreateGroupInput, UpdateGroupSettingsInput } from "@/features/groups/services/api";
 

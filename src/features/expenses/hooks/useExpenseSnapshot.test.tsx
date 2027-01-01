@@ -8,7 +8,7 @@ import { useExpenseComments } from "@/features/expenses/queries/useComments";
 import { useOpenBalances } from "@/features/balances/queries/useBalances";
 import type { Mock } from "jest-mock";
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => ({ currentUser: { id: "me" } }),
 }));
 
@@ -28,7 +28,7 @@ jest.mock("@/features/balances/queries/useBalances", () => ({
   useOpenBalances: jest.fn(),
 }));
 
-jest.mock("@/store/useUIStore", () => ({
+jest.mock("@/shared/state/useUIStore", () => ({
   useUIStore: (selector: any) => {
     const store = { preferredCurrency: { code: "USD" } };
     return selector(store);

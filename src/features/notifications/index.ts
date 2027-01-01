@@ -1,1 +1,1 @@
-export { default as NotificationsScreen } from "./screens-v2/NotificationsScreen";
+export { default as NotificationsScreen } from "./screens/NotificationsScreen";

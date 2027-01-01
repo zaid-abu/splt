@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import * as icons from "lucide-react-native";
 
-import { useCoralColors } from "@/components/coral/useCoral";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
 import type { ReceiptDraft } from "@/features/expenses/hooks/useExpenseComposer";
 
 type Props = {
@@ -19,7 +19,7 @@ export function ExpenseReceiptControl({
   onAdd,
   onRemove,
 }: Props) {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ gap: 6 }}>

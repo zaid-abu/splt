@@ -2,9 +2,9 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 
-import { useCoralColors } from "@/components/coral/useCoral";
-import { useAuth } from "@/context/AppContext";
-import { AuthCallbackError, AuthService, type AuthCallbackFlow } from "@/services/api/auth";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { useAuth } from "@/shared/state/AuthContext";
+import { AuthCallbackError, AuthService, type AuthCallbackFlow } from "@/features/auth/api/auth";
 
 function one(value: string | string[] | undefined): string | null {
   return Array.isArray(value) ? (value[0] ?? null) : (value ?? null);
@@ -19,7 +19,7 @@ export default function AuthCallbackScreen() {
     error_description?: string | string[];
   }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { beginRecovery, refreshAuth } = useAuth();
   const handled = useRef(false);
 

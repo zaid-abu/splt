@@ -1,4 +1,4 @@
-import type { Group, Expense, Settlement, Currency } from "@/types";
+import type { Group, Expense, Settlement, Currency } from "@/shared/model";
 
 export type CurrencyConverter = (amount: number, from: string, to: string) => number;
 

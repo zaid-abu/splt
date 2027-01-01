@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useFriends, useAllFriendships } from "@/features/friends/queries/useFriends";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
@@ -10,8 +10,8 @@ import {
   classifyPersonBalances,
   orderBalances,
 } from "@/features/money/balances";
-import { useUIStore } from "@/store/useUIStore";
-import type { User, Group, Friendship, AppNotification } from "@/types";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { User, Group, Friendship, AppNotification } from "@/shared/model";
 import type { OpenBalance } from "@/features/money/types";
 
 export interface SnapshotState<T> {

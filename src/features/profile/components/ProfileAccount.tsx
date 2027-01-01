@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
 import { Lock } from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { HapticButton } from "@/components/ui/HapticButton";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { HapticButton } from "@/shared/ui/primitives/HapticButton";
 
 interface ProfileAccountProps {
   createdAt: Date | undefined;
@@ -22,7 +22,7 @@ export function ProfileAccount({
   onDeleteAccount,
 }: ProfileAccountProps): JSX.Element {
   const { color, radius, space } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>

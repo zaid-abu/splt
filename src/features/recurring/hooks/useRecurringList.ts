@@ -2,15 +2,15 @@ import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import {
   useRecurringExpenses,
   useDeleteRecurringExpense,
   useSetRecurringStatus,
 } from "@/features/recurring/queries/useRecurringExpenses";
-import { useDebouncedSearch } from "@/hooks/useDebouncedSearch";
-import { queryKeys } from "@/queries/keys";
-import type { RecurringExpense } from "@/types";
+import { useDebouncedSearch } from "@/shared/hooks/useDebouncedSearch";
+import { queryKeys } from "@/shared/query/keys";
+import type { RecurringExpense } from "@/shared/model";
 
 export type RecurringFilter = "all" | "active" | "paused";
 
@@ -79,7 +79,7 @@ export function useRecurringList(): UseRecurringListReturn {
   const handleRecurringPress = useCallback(
     (id: string) => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      router.push(`/expense/recurring/${id}`);
+      router.push(`/recurring/${id}`);
     },
     [router]
   );

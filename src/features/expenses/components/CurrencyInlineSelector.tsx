@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { Pressable, ScrollView, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
-import { CURRENCIES } from "@/types";
+import { CURRENCIES } from "@/shared/model";
 import { QUICK_CURRENCIES } from "@/features/expenses/constants";
 import { styles } from "@/features/expenses/utils/styles";
-import type { Currency } from "@/types";
+import type { Currency } from "@/shared/model";
 
 export function CurrencyInlineSelector({
   value,

@@ -1,9 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FriendsService } from "../services/api";
 import { useGroups } from "@/features/groups/queries/useGroups";
-import type { User } from "@/types";
+import type { User } from "@/shared/model";
 import { useMemo } from "react";
-import { queryKeys } from "@/queries/keys";
+import { queryKeys } from "@/shared/query/keys";
 import type { FriendshipAction } from "../services/api";
 
 export function useFriends(userId?: string) {

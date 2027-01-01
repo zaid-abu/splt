@@ -3,17 +3,17 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { useCoralColors } from "@/components/coral/useCoral";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
 
 export default function HelpScreen(): JSX.Element {
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar title="Help & support" onBack={() => router.back()} />
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar title="Help & support" onBack={() => router.back()} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 40, gap: 20 }}
@@ -76,6 +76,6 @@ export default function HelpScreen(): JSX.Element {
           </Pressable>
         </View>
       </ScrollView>
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

@@ -7,13 +7,13 @@ import * as Haptics from "expo-haptics";
 import { useDeleteExpense } from "@/features/expenses/queries/useExpenses";
 import { useDeleteSettlement } from "@/features/settlements/queries/useSettlements";
 import { useDeleteActivity } from "@/features/activity/queries/useActivities";
-import type { Activity } from "@/types";
-import { useAuth } from "@/context/AppContext";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
-import { SwipeableRow } from "@/components/layout/SwipeableRow";
-import { useUIStore } from "@/store/useUIStore";
-import { MoneyRow } from "@/components/coral";
+import type { Activity } from "@/shared/model";
+import { useAuth } from "@/shared/state/AuthContext";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { SwipeableRow } from "@/shared/ui/layout/SwipeableRow";
+import { useUIStore } from "@/shared/state/useUIStore";
+import { MoneyRow } from "@/shared/ui/material";
 
 interface ActivityItemProps {
   activity: Activity;

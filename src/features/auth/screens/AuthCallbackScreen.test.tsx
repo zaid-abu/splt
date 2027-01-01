@@ -1,11 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react-native";
 
 import AuthCallbackScreen from "./AuthCallbackScreen";
-import {
-  AuthCallbackError,
-  AuthService,
-  type AuthCallbackResult,
-} from "@/services/api/auth";
+import { AuthCallbackError, AuthService, type AuthCallbackResult } from "@/features/auth/api/auth";
 
 type CallbackParams = Partial<
   Record<"code" | "flow" | "error" | "error_code" | "error_description", string | string[]>
@@ -18,10 +14,10 @@ const mockBeginRecovery = jest.fn();
 const mockRefreshAuth = jest.fn();
 const mockAuth = { beginRecovery: mockBeginRecovery, refreshAuth: mockRefreshAuth };
 const mockUseAuth = jest.fn(() => mockAuth);
-const mockCoral = { bg: "#ffffff", accent: "#f0584b", muted: "#666666" };
-const mockUseCoralColors = jest.fn(() => mockCoral);
+const mockMaterial = { bg: "#ffffff", accent: "#f0584b", muted: "#666666" };
+const mockUseMaterialColors = jest.fn(() => mockMaterial);
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: {},
 }));
 
@@ -30,16 +26,18 @@ jest.mock("expo-router", () => ({
   useRouter: () => mockUseRouter(),
 }));
 
-jest.mock("@/components/coral/useCoral", () => ({
-  useCoralColors: () => mockUseCoralColors(),
+jest.mock("@/shared/ui/material/useMaterial", () => ({
+  useMaterialColors: () => mockUseMaterialColors(),
 }));
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => mockUseAuth(),
 }));
 
-jest.mock("@/services/api/auth", () => {
-  const actual = jest.requireActual<typeof import("@/services/api/auth")>("@/services/api/auth");
+jest.mock("@/features/auth/api/auth", () => {
+  const actual = jest.requireActual<typeof import("@/features/auth/api/auth")>(
+    "@/features/auth/api/auth"
+  );
   return {
     ...actual,
     AuthService: {
@@ -59,7 +57,7 @@ beforeEach(() => {
   mockUseLocalSearchParams.mockReturnValue({});
   mockUseRouter.mockReturnValue(mockRouter);
   mockUseAuth.mockReturnValue(mockAuth);
-  mockUseCoralColors.mockReturnValue(mockCoral);
+  mockUseMaterialColors.mockReturnValue(mockMaterial);
   mockRefreshAuth.mockResolvedValue(undefined);
 });
 

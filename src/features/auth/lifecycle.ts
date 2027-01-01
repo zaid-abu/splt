@@ -1,4 +1,4 @@
-import type { AccountSetupState } from "@/types";
+import type { AccountSetupState } from "@/shared/model";
 
 export type AuthPhase =
   | { status: "loading" }

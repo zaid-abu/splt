@@ -14,7 +14,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#EFF6FD"
+        "backgroundColor": "#FFF8F6"
       },
       "predictiveBackGestureEnabled": true,
       "package": "com.splt.app",
@@ -27,7 +27,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#EFF6FD",
+          "backgroundColor": "#FFF8F6",
           "dark": {
             "image": "./assets/images/splash-icon-dark.png",
             "backgroundColor": "#091018"

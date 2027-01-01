@@ -3,7 +3,7 @@ import { View, StyleSheet, Text } from "react-native";
 import * as icons from "lucide-react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
-import { useUI } from "@/components/ui";
+import { useUI } from "@/shared/ui";
 
 import { OnboardingSlideData } from "../constants/slides";
 

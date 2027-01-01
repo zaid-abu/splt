@@ -1,6 +1,6 @@
 import type { JSX } from "react";
-import { useUI } from "@/components/ui";
-import { BalanceHero, StatPair } from "@/components/coral";
+import { useUI } from "@/shared/ui";
+import { BalanceHero, StatPair } from "@/shared/ui/material";
 
 interface ProfileBalanceProps {
   groupCount: number;

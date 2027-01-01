@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { useUI } from "@/shared/ui";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 
 interface ProfileHeaderProps {
   name: string;

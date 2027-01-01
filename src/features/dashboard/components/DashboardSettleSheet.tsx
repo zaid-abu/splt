@@ -6,10 +6,10 @@ import * as Haptics from "expo-haptics";
 import { BottomSheetModal, BottomSheetBackdrop, BottomSheetView } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useUI } from "@/components/ui";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import type { User } from "@/types";
+import { useUI } from "@/shared/ui";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import type { User } from "@/shared/model";
 
 interface DashboardSettleSheetProps {
   owedUsers: User[];

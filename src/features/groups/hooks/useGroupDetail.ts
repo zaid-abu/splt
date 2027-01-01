@@ -2,10 +2,10 @@ import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroupDetailData } from "./useGroupDetailData";
-import { queryKeys } from "@/queries/keys";
-import type { User } from "@/types";
+import { queryKeys } from "@/shared/query/keys";
+import type { User } from "@/shared/model";
 
 export interface UseGroupDetailReturn {
   group: ReturnType<typeof useGroupDetailData>["group"];

@@ -2,10 +2,10 @@ import type { JSX } from "react";
 import { Pressable, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
+import { useUI } from "@/shared/ui";
 import { SPLIT_METHODS } from "@/features/expenses/constants";
 import { styles } from "@/features/expenses/utils/styles";
-import type { SplitMethod } from "@/types";
+import type { SplitMethod } from "@/shared/model";
 
 export function SplitMethodSelector({
   value,

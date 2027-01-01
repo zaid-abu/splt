@@ -1,7 +1,7 @@
 import type { Href } from "expo-router";
 
 import type { MoneyContext } from "@/features/money/types";
-import type { ExpenseNewRouteParams, GroupView } from "@/types/navigation";
+import type { ExpenseNewRouteParams, GroupView } from "@/shared/model/navigation";
 
 export type { GroupView };
 

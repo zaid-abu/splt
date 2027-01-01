@@ -1,1 +1,1 @@
-export { default as ActivityScreen } from "./screens-v2/ActivityScreen";
+export { default as ActivityScreen } from "./screens/ActivityScreen";

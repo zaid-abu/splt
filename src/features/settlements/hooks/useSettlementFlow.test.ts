@@ -1,7 +1,7 @@
 import { settlementFlowReducer, type SettlementFlowState } from "./useSettlementFlow";
 import type { MoneyContext } from "@/features/money/types";
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: { rpc: jest.fn(), from: jest.fn() },
 }));
 

@@ -79,25 +79,25 @@
 
 @layer base {
   :root {
-    --bg: oklch(97% 0.012 245);
-    --surface: oklch(99% 0.006 245);
-    --surface-raised: oklch(100% 0 0 / 0.82);
-    --fg: oklch(22% 0.032 255);
-    --muted: oklch(46% 0.026 250);
-    --border: oklch(87% 0.022 245);
-    --accent: oklch(66% 0.19 28);
-    --accent-ink: oklch(31% 0.11 25);
-    --accent-soft: oklch(93% 0.05 28);
-    --ink-on-accent: oklch(99% 0.004 25);
-    --positive: oklch(52% 0.145 157);
-    --positive-soft: oklch(93% 0.045 157);
-    --negative: oklch(50% 0.19 18);
-    --negative-soft: oklch(94% 0.04 18);
-    --warning: oklch(66% 0.14 78);
-    --balance-surface: oklch(25% 0.045 255);
-    --balance-fg: oklch(97% 0.008 245);
-    --avatar-soft: oklch(92% 0.035 245);
-    --avatar-ink: oklch(35% 0.07 250);
+    --bg: oklch(98% 0.012 35);
+    --surface: oklch(97% 0.018 35);
+    --surface-raised: oklch(100% 0 0 / 0.88);
+    --fg: oklch(23% 0.035 35);
+    --muted: oklch(42% 0.035 35);
+    --border: oklch(80% 0.035 35);
+    --accent: oklch(49% 0.16 28);
+    --accent-ink: oklch(26% 0.1 28);
+    --accent-soft: oklch(89% 0.065 28);
+    --ink-on-accent: oklch(100% 0 0);
+    --positive: oklch(45% 0.12 157);
+    --positive-soft: oklch(88% 0.09 157);
+    --negative: oklch(50% 0.19 25);
+    --negative-soft: oklch(89% 0.06 25);
+    --warning: oklch(47% 0.11 85);
+    --balance-surface: oklch(91% 0.07 75);
+    --balance-fg: oklch(24% 0.06 65);
+    --avatar-soft: oklch(89% 0.06 35);
+    --avatar-ink: oklch(29% 0.08 35);
     --shadow-device: 0 18px 48px oklch(20% 0.03 255 / 0.15);
     --shadow-raised: 0 6px 8px oklch(20% 0.03 255 / 0.1);
     --shadow-sheet: 0 8px 12px oklch(20% 0.03 255 / 0.2);
@@ -109,24 +109,24 @@
   :root.dark {
     color-scheme: dark;
 
-    --bg: oklch(17% 0.02 255);
-    --surface: oklch(21% 0.024 255);
-    --surface-raised: oklch(25% 0.026 255 / 0.84);
-    --fg: oklch(95% 0.008 245);
-    --muted: oklch(72% 0.025 245);
-    --border: oklch(32% 0.026 255);
-    --accent: oklch(72% 0.18 28);
-    --accent-ink: oklch(91% 0.055 28);
-    --accent-soft: oklch(29% 0.065 28);
-    --ink-on-accent: oklch(18% 0.035 25);
-    --positive: oklch(72% 0.14 157);
-    --positive-soft: oklch(27% 0.055 157);
-    --negative: oklch(72% 0.17 18);
-    --negative-soft: oklch(27% 0.06 18);
-    --warning: oklch(76% 0.13 78);
-    --balance-surface: oklch(13% 0.035 255);
-    --balance-fg: oklch(97% 0.008 245);
-    --avatar-soft: oklch(28% 0.05 245);
-    --avatar-ink: oklch(88% 0.045 245);
+    --bg: oklch(18% 0.025 35);
+    --surface: oklch(22% 0.03 35);
+    --surface-raised: oklch(26% 0.035 35 / 0.9);
+    --fg: oklch(94% 0.018 35);
+    --muted: oklch(76% 0.03 35);
+    --border: oklch(40% 0.035 35);
+    --accent: oklch(78% 0.12 28);
+    --accent-ink: oklch(93% 0.055 28);
+    --accent-soft: oklch(34% 0.085 28);
+    --ink-on-accent: oklch(22% 0.04 28);
+    --positive: oklch(77% 0.12 157);
+    --positive-soft: oklch(30% 0.08 157);
+    --negative: oklch(77% 0.15 25);
+    --negative-soft: oklch(31% 0.08 25);
+    --warning: oklch(82% 0.1 85);
+    --balance-surface: oklch(34% 0.08 75);
+    --balance-fg: oklch(96% 0.02 75);
+    --avatar-soft: oklch(32% 0.06 35);
+    --avatar-ink: oklch(90% 0.05 35);
   }
 }

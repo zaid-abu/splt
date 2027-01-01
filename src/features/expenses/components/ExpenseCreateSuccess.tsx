@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import type { JSX } from "react";
 import { Pressable, View, Text } from "react-native";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import { minorToMajor } from "@/features/money/splits";
 import { expensesApi } from "@/features/expenses/services/api";
 
@@ -41,7 +41,7 @@ export function ExpenseCreateSuccess({
   onBackToGroup,
   onUndoSuccess,
 }: ExpenseCreateSuccessProps): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const [undoFailed, setUndoFailed] = useState(false);
   const [isUndoing, setIsUndoing] = useState(false);
   const [countdown, setCountdown] = useState(8);
@@ -312,9 +312,9 @@ export function ExpenseCreateSuccess({
           </View>
         )}
 
-        <CoralButton label="View expense" onPress={onViewExpense} variant="secondary" />
+        <MaterialButton label="View expense" onPress={onViewExpense} variant="secondary" />
 
-        <CoralButton label="Back to group" onPress={onBackToGroup} variant="primary" />
+        <MaterialButton label="Back to group" onPress={onBackToGroup} variant="primary" />
 
         {countdown > 0 && (
           <View style={{ flexDirection: "row", justifyContent: "center" }}>

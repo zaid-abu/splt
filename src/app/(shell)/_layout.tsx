@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { useRouter } from "expo-router";
 import Tabs from "expo-router/js-tabs";
 
-import { CircleDock } from "@/components/coral/CircleDock";
+import { MaterialNavigationBar } from "@/shared/ui/material/MaterialNavigationBar";
 import { SHELL_TABS } from "@/features/navigation/shell";
 
 export default function ShellLayout(): JSX.Element {
@@ -11,7 +11,9 @@ export default function ShellLayout(): JSX.Element {
   return (
     <Tabs
       initialRouteName="(home-tab)"
-      tabBar={(props) => <CircleDock {...props} onAddPress={() => router.push("/expense/new")} />}
+      tabBar={(props) => (
+        <MaterialNavigationBar {...props} onAddPress={() => router.push("/expense/new")} />
+      )}
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,

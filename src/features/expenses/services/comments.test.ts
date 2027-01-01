@@ -1,7 +1,7 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 import { CommentsService } from "./comments";
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: {
     auth: {
       getUser: jest.fn(),

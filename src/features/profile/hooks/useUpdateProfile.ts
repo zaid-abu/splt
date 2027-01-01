@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AuthService } from "@/services/api/auth";
-import { queryKeys } from "@/queries/keys";
+import { AuthService } from "@/features/auth/api/auth";
+import { queryKeys } from "@/shared/query/keys";
 
 export function useUpdateProfile() {
   const queryClient = useQueryClient();

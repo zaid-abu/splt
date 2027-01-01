@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { View } from "react-native";
-import { useUI } from "@/components/ui";
-import { HapticButton } from "@/components/ui/HapticButton";
+import { useUI } from "@/shared/ui";
+import { HapticButton } from "@/shared/ui/primitives/HapticButton";
 
 interface DashboardActionsProps {
   onAddExpense: () => void;

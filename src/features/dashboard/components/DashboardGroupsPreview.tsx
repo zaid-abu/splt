@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { ListRowSkeleton } from "@/components/ui/Skeleton";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import type { Group } from "@/types";
+import { useUI } from "@/shared/ui";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { ListRowSkeleton } from "@/shared/ui/primitives/Skeleton";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { Group } from "@/shared/model";
 
 type LucideIcon = React.ComponentType<{
   size?: number;
@@ -58,7 +58,7 @@ export function DashboardGroupsPreview({
   onGroupPress,
 }: DashboardGroupsPreviewProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>

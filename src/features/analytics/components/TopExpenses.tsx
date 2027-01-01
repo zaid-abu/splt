@@ -1,12 +1,12 @@
 import React from "react";
 import { View, Pressable, Text } from "react-native";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { EXPENSE_CATEGORIES } from "@/types";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { EXPENSE_CATEGORIES } from "@/shared/model";
 import * as icons from "lucide-react-native";
 import type { AnalyticsExpense } from "../hooks/useAnalytics";
 import dayjs from "dayjs";
-import { useUI } from "@/components/ui";
-import { useCoralColors } from "@/components/coral";
+import { useUI } from "@/shared/ui";
+import { useMaterialColors } from "@/shared/ui/material";
 
 interface Props {
   expenses: AnalyticsExpense[];
@@ -16,7 +16,7 @@ interface Props {
 
 export function TopExpenses({ expenses, currencyCode, onLogExpense }: Props) {
   const { color, radius, space, shadow } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   return (
     <View
       style={{

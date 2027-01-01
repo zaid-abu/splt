@@ -30,7 +30,7 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush, setParams: mockSetParams }),
 }));
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => ({ currentUser: { id: "me" } }),
 }));
 
@@ -57,7 +57,7 @@ jest.mock("@/features/friends/queries/useFriends", () => ({
   useTransitionFriendship: jest.fn(),
 }));
 
-jest.mock("@/components/ui", () => ({
+jest.mock("@/shared/ui", () => ({
   useUI: () => ({
     color: {
       text: "#000",
@@ -73,23 +73,23 @@ jest.mock("@/components/ui", () => ({
   }),
 }));
 
-jest.mock("@/store/useUIStore", () => ({
+jest.mock("@/shared/state/useUIStore", () => ({
   useUIStore: (selector: any) => {
     const store = { isDarkMode: false, preferredCurrency: { code: "USD" } };
     return selector(store);
   },
 }));
 
-jest.mock("@/components/coral", () => {
+jest.mock("@/shared/ui/material", () => {
   const React = require("react");
   const RN = require("react-native");
   return {
-    CoralScreen: ({ children }: any) =>
+    MaterialScreen: ({ children }: any) =>
       React.createElement(RN.View, { style: { flex: 1 } }, children),
-    CoralTopBar: () => null,
+    MaterialTopBar: () => null,
     LargeTitle: ({ children }: any) => React.createElement(RN.Text, null, children),
     Eyebrow: ({ children }: any) => React.createElement(RN.Text, null, children),
-    CoralSegment: ({ options, selected, onSelect }: any) =>
+    MaterialSegment: ({ options, selected, onSelect }: any) =>
       React.createElement(
         RN.View,
         null,
@@ -106,15 +106,15 @@ jest.mock("@/components/coral", () => {
           )
         )
       ),
-    CoralSearchField: ({ value, onChangeText, placeholder }: any) =>
+    MaterialSearchField: ({ value, onChangeText, placeholder }: any) =>
       React.createElement(RN.TextInput, { value, onChangeText, placeholder }),
-    CoralButton: ({ label, onPress }: any) =>
+    MaterialButton: ({ label, onPress }: any) =>
       React.createElement(
         RN.Pressable,
         { accessibilityRole: "button", onPress },
         React.createElement(RN.Text, null, label)
       ),
-    CoralSheet: ({ children }: any) => React.createElement(RN.View, null, children),
+    MaterialSheet: ({ children }: any) => React.createElement(RN.View, null, children),
     MoneyRow: ({ title, subtitle, amount, onPress, accessibilityLabel }: any) => {
       const accessibleName =
         accessibilityLabel || [title, subtitle, amount].filter(Boolean).join(", ");
@@ -126,7 +126,7 @@ jest.mock("@/components/coral", () => {
         React.createElement(RN.Text, null, amount)
       );
     },
-    useCoralColors: () => ({
+    useMaterialColors: () => ({
       foreground: "#000",
       muted: "#666",
       accent: "#f0584b",
@@ -149,16 +149,16 @@ jest.mock("@/components/coral", () => {
   };
 });
 
-jest.mock("@/components/ui/AmountDisplay", () => ({
+jest.mock("@/shared/ui/primitives/AmountDisplay", () => ({
   formatAmount: jest.fn((amount: number) => `${Math.abs(amount).toFixed(2)}`),
 }));
 
-jest.mock("@/components/ui/MemberAvatar", () => ({
+jest.mock("@/shared/ui/primitives/MemberAvatar", () => ({
   AppUserAvatar: () => null,
   AvatarStack: () => null,
 }));
 
-jest.mock("@/components/ui/GroupIconBadge", () => ({
+jest.mock("@/shared/ui/primitives/GroupIconBadge", () => ({
   GroupIconBadge: () => null,
 }));
 

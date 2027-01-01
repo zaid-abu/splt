@@ -1,5 +1,5 @@
 import * as icons from "lucide-react-native";
-import type { SplitMethod } from "@/types";
+import type { SplitMethod } from "@/shared/model";
 
 export const SPLIT_METHODS: {
   key: SplitMethod;

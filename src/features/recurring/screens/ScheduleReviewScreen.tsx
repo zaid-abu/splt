@@ -3,29 +3,29 @@ import { View, Text, ScrollView, TextInput, ActivityIndicator } from "react-nati
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { CoralField } from "@/components/coral/CoralField";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { BalanceHero } from "@/components/coral/BalanceHero";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { useUI } from "@/components/ui";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { MaterialField } from "@/shared/ui/material/MaterialField";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { BalanceHero } from "@/shared/ui/material/BalanceHero";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { useUI } from "@/shared/ui";
 
 export default function ScheduleReviewScreen(): JSX.Element {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { color } = useUI();
 
-  // Simple mock review UI matching standard Coral components
+  // Simple mock review UI matching standard Material components
   const handlePost = () => {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     router.back();
   };
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar title="Scheduled review" onBack={() => router.back()} />
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar title="Scheduled review" onBack={() => router.back()} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 40 }}
@@ -34,7 +34,7 @@ export default function ScheduleReviewScreen(): JSX.Element {
           <BalanceHero label="Needs review - due Monday" value="$96.40" />
         </View>
 
-        <CoralField
+        <MaterialField
           label="Final amount"
           value="96.40"
           keyboardType="decimal-pad"
@@ -42,19 +42,19 @@ export default function ScheduleReviewScreen(): JSX.Element {
         />
 
         <View style={{ marginTop: 18 }}>
-          <CoralField label="Paid by" value="You" editable={false} />
+          <MaterialField label="Paid by" value="You" editable={false} />
         </View>
 
         <View style={{ marginTop: 18 }}>
-          <CoralField label="Split method" value="Equal (4 shares)" editable={false} />
+          <MaterialField label="Split method" value="Equal (4 shares)" editable={false} />
         </View>
 
         <View style={{ marginTop: 18 }}>
-          <CoralField label="Category and date" value="Bills · July 20, 2026" editable={false} />
+          <MaterialField label="Category and date" value="Bills · July 20, 2026" editable={false} />
         </View>
 
         <View style={{ marginTop: 18 }}>
-          <CoralField label="Next occurrence" value="August 20, 2026" editable={false} />
+          <MaterialField label="Next occurrence" value="August 20, 2026" editable={false} />
         </View>
 
         <View
@@ -80,9 +80,9 @@ export default function ScheduleReviewScreen(): JSX.Element {
         </View>
 
         <View style={{ marginTop: 28 }}>
-          <CoralButton label="Post expense - $96.40" variant="primary" onPress={handlePost} />
+          <MaterialButton label="Post expense - $96.40" variant="primary" onPress={handlePost} />
         </View>
       </ScrollView>
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { ScrollView, Pressable, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
 
-import type { GroupMember } from "@/types";
+import type { GroupMember } from "@/shared/model";
 
 export interface GroupMemberBarProps {
   members: GroupMember[];

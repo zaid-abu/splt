@@ -1,6 +1,6 @@
-import { supabase } from "@/services/supabase/client";
-import type { ExpenseComment, User } from "@/types";
-import type { Database } from "@/services/supabase/database.types";
+import { supabase } from "@/shared/api/supabase/client";
+import type { ExpenseComment, User } from "@/shared/model";
+import type { Database } from "@/shared/api/supabase/database.types";
 
 type DbExpenseComment = Database["public"]["Tables"]["expense_comments"]["Row"];
 

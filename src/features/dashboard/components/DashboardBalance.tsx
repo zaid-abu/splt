@@ -3,10 +3,10 @@ import { useEffect } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
 import Animated, { useSharedValue, useAnimatedStyle, withSpring } from "react-native-reanimated";
-import { useUI } from "@/components/ui";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { BalanceHero, StatPair } from "@/components/coral";
-import type { User } from "@/types";
+import { useUI } from "@/shared/ui";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { BalanceHero, StatPair } from "@/shared/ui/material";
+import type { User } from "@/shared/model";
 
 interface DashboardBalanceProps {
   balanceTone: "danger" | "success" | "neutral";

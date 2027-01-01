@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { View } from "react-native";
-import { useCoralColors, Eyebrow } from "@/components/coral";
+import { useMaterialColors, Eyebrow } from "@/shared/ui/material";
 import { ActivityItem } from "@/features/activity/components/ActivityItem";
-import type { Activity } from "@/types";
+import type { Activity } from "@/shared/model";
 
 interface ActivitySectionProps {
   title: string;
@@ -10,7 +10,7 @@ interface ActivitySectionProps {
 }
 
 export function ActivitySection({ title, data }: ActivitySectionProps): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>

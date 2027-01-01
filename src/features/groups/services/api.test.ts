@@ -1,8 +1,8 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 import { groupsApi } from "./api";
 import type { CreateGroupInput, UpdateGroupSettingsInput } from "./api";
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: {
     rpc: jest.fn(),
   },

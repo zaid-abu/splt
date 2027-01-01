@@ -4,8 +4,8 @@ import { useGroupExpenses } from "@/features/expenses/queries/useExpenses";
 import { useGroupSettlements } from "@/features/settlements/queries/useSettlements";
 import * as balancesUtil from "@/features/settlements/utils/balances";
 import { calculateTotalGroupExpenses } from "@/features/groups/utils/calculations";
-import { useUIStore } from "@/store/useUIStore";
-import type { User } from "@/types";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { User } from "@/shared/model";
 
 export function useGroupDetailData(groupId: string, currentUserId: string | undefined) {
   const {

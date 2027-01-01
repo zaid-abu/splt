@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { useUI } from "@/components/ui";
-import { Skeleton, ListRowSkeleton } from "@/components/ui/Skeleton";
+import { useUI } from "@/shared/ui";
+import { Skeleton, ListRowSkeleton } from "@/shared/ui/primitives/Skeleton";
 
 export function DashboardSkeleton(): JSX.Element {
   const { color, radius, space } = useUI();

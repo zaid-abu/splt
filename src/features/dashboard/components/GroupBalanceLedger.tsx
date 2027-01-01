@@ -3,9 +3,9 @@ import { Pressable, Text, View } from "react-native";
 import { ArrowRight } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { useUI } from "@/components/ui";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { useUI } from "@/shared/ui";
 import type { DashboardGroupBalancePreview } from "@/features/dashboard/hooks/useDashboard";
 
 const SETTLED_THRESHOLD = 0.005;

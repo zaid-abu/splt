@@ -1,4 +1,4 @@
-import type { SplitMethod, User } from "@/types";
+import type { SplitMethod, User } from "@/shared/model";
 
 export interface SplitUser {
   id: string;

@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { View, Text } from "react-native";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { BalanceHero, StatPair, useCoralColors } from "@/components/coral";
-import type { CategoryData } from "@/types";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { BalanceHero, StatPair, useMaterialColors } from "@/shared/ui/material";
+import type { CategoryData } from "@/shared/model";
 
 interface SpendingSummaryCardProps {
   totalSpent: number;
@@ -17,7 +17,7 @@ export function SpendingSummaryCard({
   categoryData,
   currencyCode,
 }: SpendingSummaryCardProps): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const averageExpense = expenseCount > 0 ? totalSpent / expenseCount : 0;
   const biggestCategory = categoryData[0];
   const biggestCategoryLabel = biggestCategory

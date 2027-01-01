@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import {
   useTransitionFriendship,
@@ -14,12 +14,12 @@ import {
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
 import * as balancesUtil from "@/features/settlements/utils/balances";
-import { useDebouncedSearch } from "@/hooks/useDebouncedSearch";
-import { useAppToast } from "@/hooks/useAppToast";
-import { queryKeys } from "@/queries/keys";
-import { useUIStore } from "@/store/useUIStore";
-import type { Expense, Friendship, User, FriendFilter } from "@/types";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { useDebouncedSearch } from "@/shared/hooks/useDebouncedSearch";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { queryKeys } from "@/shared/query/keys";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { Expense, Friendship, User, FriendFilter } from "@/shared/model";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 
 export type FriendListItem = {
   friend: User;
@@ -350,7 +350,12 @@ export function useFriendsList() {
             message: `Hey ${row.friend.name.split(" ")[0]}! Just a quick reminder that you owe me ${formatAmount(Math.abs(row.balance), preferredCurrency.code)} on Splt. Let me know when you can settle up.`,
           });
         } catch (error) {
-          console.log(error);
+          toast.show({
+            label: "Could not share reminder",
+            description: error instanceof Error ? error.message : "Please try again.",
+            variant: "danger",
+            placement: "top",
+          });
         }
         return;
       }
@@ -362,7 +367,7 @@ export function useFriendsList() {
 
       router.push({ pathname: "/expense/new", params: { friendId: row.friend.id } });
     },
-    [preferredCurrency.code, router]
+    [preferredCurrency.code, router, toast]
   );
 
   const isError =

@@ -2,17 +2,17 @@ import type { JSX } from "react";
 import { View, Text, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { useCoralColors } from "@/components/coral/useCoral";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
 
 export default function LegalScreen(): JSX.Element {
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar title="Terms & privacy" onBack={() => router.back()} />
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar title="Terms & privacy" onBack={() => router.back()} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -87,6 +87,6 @@ export default function LegalScreen(): JSX.Element {
           </Text>
         </View>
       </ScrollView>
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

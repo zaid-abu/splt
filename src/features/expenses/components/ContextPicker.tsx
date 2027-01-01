@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, View, Text, TextInput } from "react-native";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { CoralSegment } from "@/components/coral/CoralSegment";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import type { User, Group } from "@/types";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { MaterialSegment } from "@/shared/ui/material/MaterialSegment";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import type { User, Group } from "@/shared/model";
 
 function Pill({ label, onRemove }: { label: string; onRemove: () => void }) {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   return (
     <Pressable
       onPress={onRemove}
@@ -69,7 +69,7 @@ export function ContextPicker({
   selectedFriends: User[];
   singleFriendSelection?: boolean;
 }): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const searchRef = useRef<TextInput>(null);
   const [focused, setFocused] = useState(false);
   const rows = selectionTab === "friends" ? filteredFriends : filteredGroups;
@@ -81,7 +81,7 @@ export function ContextPicker({
 
   return (
     <View style={{ gap: 14, paddingTop: 8 }}>
-      <CoralSegment
+      <MaterialSegment
         options={[
           { label: "Friends", value: "friends" },
           { label: "Groups", value: "groups" },

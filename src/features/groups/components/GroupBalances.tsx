@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import type { GroupMember } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { GroupMember } from "@/shared/model";
 
 export interface GroupBalancesProps {
   groupDebts: { fromUserId: string; toUserId: string; amount: number }[];
@@ -21,7 +21,7 @@ export function GroupBalances({
   currency,
 }: GroupBalancesProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>

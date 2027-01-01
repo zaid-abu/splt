@@ -1,1 +1,1 @@
-export { default as MoneyMapScreen } from "./screens-v2/MoneyMapScreen";
+export { default as MoneyMapScreen } from "./screens/MoneyMapScreen";

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useFriends } from "@/features/friends/queries/useFriends";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
@@ -15,8 +15,8 @@ import {
 } from "@/features/money/balances";
 import { minorToMajor, getScale } from "@/features/money/splits";
 import { nextHomeScheduleItem } from "@/features/recurring/services/readAdapter";
-import { useUIStore } from "@/store/useUIStore";
-import type { User, Group, Expense, AppNotification, Activity } from "@/types";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { User, Group, Expense, AppNotification, Activity } from "@/shared/model";
 import type { OpenBalance } from "@/features/money/types";
 import type { ScheduleReadItem } from "@/features/recurring/services/readAdapter";
 

@@ -4,22 +4,22 @@ import { useRouter } from "expo-router";
 import { Repeat } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { LargeTitle } from "@/components/coral/LargeTitle";
-import { MoneyRow } from "@/components/coral/MoneyRow";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { CoralChip } from "@/components/coral/CoralChip";
-import { CoralSearchField } from "@/components/coral/CoralSearchField";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { EmptyState } from "@/components/coral/EmptyState";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
-import { useUIStore } from "@/store/useUIStore";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { LargeTitle } from "@/shared/ui/material/LargeTitle";
+import { MoneyRow } from "@/shared/ui/material/MoneyRow";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { MaterialChip } from "@/shared/ui/material/MaterialChip";
+import { MaterialSearchField } from "@/shared/ui/material/MaterialSearchField";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { EmptyState } from "@/shared/ui/material/EmptyState";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { useUIStore } from "@/shared/state/useUIStore";
 
 import { useRecurringList } from "@/features/recurring/hooks/useRecurringList";
 import { useGroups } from "@/features/groups/queries/useGroups";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 
 const CADENCE_LABELS: Record<string, string> = {
   weekly: "weekly",
@@ -31,7 +31,7 @@ const DAYS_OF_WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "F
 
 export default function RecurringListScreen(): JSX.Element {
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { color } = useUI();
   const { currentUser } = useAuth();
   const { data: groups = [] } = useGroups(currentUser?.id);
@@ -111,8 +111,8 @@ export default function RecurringListScreen(): JSX.Element {
   };
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar title="Recurring" onBack={() => router.canGoBack() && router.back()} />
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar title="Recurring" onBack={() => router.canGoBack() && router.back()} />
 
       <FlatList
         data={filtered}
@@ -128,7 +128,7 @@ export default function RecurringListScreen(): JSX.Element {
             />
 
             <View style={{ marginBottom: 10 }}>
-              <CoralSearchField
+              <MaterialSearchField
                 value={search}
                 onChangeText={setSearch}
                 onClear={() => setSearch("")}
@@ -142,7 +142,7 @@ export default function RecurringListScreen(): JSX.Element {
                 { key: "active" as const, label: "Active" },
                 { key: "paused" as const, label: "Paused" },
               ].map((f) => (
-                <CoralChip
+                <MaterialChip
                   key={f.key}
                   label={f.label}
                   isActive={filter === f.key}
@@ -175,10 +175,14 @@ export default function RecurringListScreen(): JSX.Element {
         )}
         ListFooterComponent={
           <View style={{ marginTop: 18 }}>
-            <CoralButton label="Add recurring expense" onPress={handleCreate} variant="secondary" />
+            <MaterialButton
+              label="Add recurring expense"
+              onPress={handleCreate}
+              variant="secondary"
+            />
           </View>
         }
       />
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

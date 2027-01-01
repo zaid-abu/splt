@@ -5,12 +5,12 @@ import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useSearchUsers } from "@/features/users/queries/useUsers";
 import { useFriends } from "@/features/friends/queries/useFriends";
-import type { User } from "@/types";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { CoralSheet, useCoralColors } from "@/components/coral";
+import type { User } from "@/shared/model";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { MaterialSheet, useMaterialColors } from "@/shared/ui/material";
 
 interface UserSearchBottomSheetProps {
   visible: boolean;
@@ -27,7 +27,7 @@ export function UserSearchBottomSheet({
   excludeUserIds = [],
   title = "Add Member",
 }: UserSearchBottomSheetProps): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const insets = useSafeAreaInsets();
   const { currentUser } = useAuth();
 
@@ -144,7 +144,7 @@ export function UserSearchBottomSheet({
   };
 
   return (
-    <CoralSheet visible={visible} onClose={onClose}>
+    <MaterialSheet visible={visible} onClose={onClose}>
       <View style={{ paddingHorizontal: 18, paddingBottom: 8 }}>
         <Text
           style={{
@@ -228,6 +228,6 @@ export function UserSearchBottomSheet({
           )}
         </View>
       </View>
-    </CoralSheet>
+    </MaterialSheet>
   );
 }

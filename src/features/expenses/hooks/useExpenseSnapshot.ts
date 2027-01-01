@@ -1,11 +1,11 @@
 import { useCallback, useMemo } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useExpenseDetails } from "@/features/expenses/queries/useExpenses";
 import { useExpenseComments } from "@/features/expenses/queries/useComments";
 import { useOpenBalances } from "@/features/balances/queries/useBalances";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { getExpensePermissions } from "@/features/permissions/contracts";
-import type { Expense, ExpenseComment } from "@/types";
+import type { Expense, ExpenseComment } from "@/shared/model";
 import type { OpenBalance } from "@/features/money/types";
 import type { ExpensePermissions } from "@/features/permissions/contracts";
 

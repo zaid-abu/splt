@@ -10,7 +10,7 @@ import { useUserSettlements } from "@/features/settlements/queries/useSettlement
 import { useNotifications } from "@/features/notifications/queries/useNotifications";
 import type { Mock } from "jest-mock";
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => ({ currentUser: { id: "me" } }),
 }));
 
@@ -35,7 +35,7 @@ jest.mock("@/features/notifications/queries/useNotifications", () => ({
   useNotifications: jest.fn(),
 }));
 
-jest.mock("@/store/useUIStore", () => ({
+jest.mock("@/shared/state/useUIStore", () => ({
   useUIStore: (selector: any) => {
     const store = { preferredCurrency: { code: "USD" } };
     return selector(store);

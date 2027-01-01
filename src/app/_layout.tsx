@@ -12,12 +12,12 @@ import { IBMPlexMono_500Medium, IBMPlexMono_600SemiBold } from "@expo-google-fon
 import * as SystemUI from "expo-system-ui";
 import { Uniwind } from "uniwind";
 
-import { CORAL_COLORS } from "@/components/coral/theme";
+import { MATERIAL_ADAPTER_COLORS } from "@/shared/ui/material/theme";
 import { AppProvider } from "@/providers/AppProvider";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore } from "@/shared/state/useUIStore";
 import "../global.css";
 
-export { ErrorFallback as ErrorBoundary } from "@/components/feedback/ErrorFallback";
+export { ErrorFallback as ErrorBoundary } from "@/shared/ui/feedback/ErrorFallback";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -44,7 +44,9 @@ export default function RootLayout(): JSX.Element | null {
     IBMPlexMono_600SemiBold,
   });
   const isDarkMode = useUIStore((state) => state.isDarkMode);
-  const backgroundColor = isDarkMode ? CORAL_COLORS.dark.bg : CORAL_COLORS.light.bg;
+  const backgroundColor = isDarkMode
+    ? MATERIAL_ADAPTER_COLORS.dark.bg
+    : MATERIAL_ADAPTER_COLORS.light.bg;
 
   Uniwind.setTheme(isDarkMode ? "dark" : "light");
 

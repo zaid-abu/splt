@@ -4,22 +4,22 @@ import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { UserPlus, Plus, UsersRound } from "lucide-react-native";
 
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import { minorToMajor } from "@/features/money/splits";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 import {
-  CoralButton,
-  CoralScreen,
-  CoralSearchField,
-  CoralSegment,
-  CoralTopBar,
-  CoralSheet,
+  MaterialButton,
+  MaterialScreen,
+  MaterialSearchField,
+  MaterialSegment,
+  MaterialTopBar,
+  MaterialSheet,
   LargeTitle,
   MoneyRow,
-  useCoralColors,
-} from "@/components/coral";
-import { useAuth } from "@/context/AppContext";
+  useMaterialColors,
+} from "@/shared/ui/material";
+import { useAuth } from "@/shared/state/AuthContext";
 import {
   useCirclesSnapshot,
   type GroupSection,
@@ -28,7 +28,7 @@ import {
 } from "@/features/circles/hooks/useCirclesSnapshot";
 import { parseCircleSegment, type CircleSegment } from "@/features/navigation/shell";
 import { useTransitionFriendship } from "@/features/friends/queries/useFriends";
-import { formatActivityDate } from "@/utils/date";
+import { formatActivityDate } from "@/shared/lib/date";
 
 const SEGMENTS = [
   { label: "Groups", value: "groups" },
@@ -153,7 +153,7 @@ const CLASSIFICATION_ORDER = ["owes-you", "mixed", "you-owe", "settled"] as cons
 export default function CirclesScreen(): JSX.Element {
   const params = useLocalSearchParams<{ segment?: string | string[] }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { currentUser } = useAuth();
   const segment = parseCircleSegment(params.segment);
 
@@ -217,8 +217,8 @@ export default function CirclesScreen(): JSX.Element {
   const [addSheetVisible, setAddSheetVisible] = useState(false);
 
   return (
-    <CoralScreen contentContainerStyle={{ paddingBottom: 110 }}>
-      <CoralTopBar
+    <MaterialScreen contentContainerStyle={{ paddingBottom: 110 }}>
+      <MaterialTopBar
         title="Circles"
         rightElement={
           <Pressable
@@ -245,14 +245,14 @@ export default function CirclesScreen(): JSX.Element {
       </Text>
       <LargeTitle style={{ marginTop: 0, marginBottom: 8 }}>Circles</LargeTitle>
 
-      <CoralSegment
+      <MaterialSegment
         options={[...SEGMENTS]}
         selected={segment}
         onSelect={(value) => selectSegment(value as CircleSegment)}
         style={{ marginBottom: 12 }}
       />
 
-      <CoralSearchField
+      <MaterialSearchField
         value={search}
         onChangeText={setSearch}
         onClear={() => setSearch("")}
@@ -275,7 +275,7 @@ export default function CirclesScreen(): JSX.Element {
           >
             Could not load {segment}.
           </Text>
-          <CoralButton label="Try again" variant="secondary" onPress={retry} />
+          <MaterialButton label="Try again" variant="secondary" onPress={retry} />
         </CenteredState>
       ) : !hasData && !hasSearch ? (
         <CenteredState>
@@ -424,7 +424,7 @@ export default function CirclesScreen(): JSX.Element {
         </Animated.View>
       )}
 
-      <CoralSheet visible={addSheetVisible} onClose={() => setAddSheetVisible(false)}>
+      <MaterialSheet visible={addSheetVisible} onClose={() => setAddSheetVisible(false)}>
         <View style={{ paddingHorizontal: 18, paddingBottom: 8 }}>
           <Text
             style={{
@@ -509,13 +509,13 @@ export default function CirclesScreen(): JSX.Element {
             </Text>
           </Pressable>
         </View>
-      </CoralSheet>
-    </CoralScreen>
+      </MaterialSheet>
+    </MaterialScreen>
   );
 }
 
 function SectionHeading({ title, meta }: { title: string; meta?: string }) {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View
@@ -554,7 +554,7 @@ function SectionHeading({ title, meta }: { title: string; meta?: string }) {
 }
 
 function ContentList({ children }: { children: ReactNode }) {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View
@@ -580,7 +580,7 @@ function RequestsSection({
   onAccept: (friendshipId: string) => void;
   onDecline: (friendshipId: string) => void;
 }) {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 8 }}>

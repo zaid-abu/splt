@@ -4,10 +4,10 @@ import { useGroups } from "@/features/groups/queries/useGroups";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
 import * as balancesUtil from "@/features/settlements/utils/balances";
-import { useDebouncedSearch } from "@/hooks/useDebouncedSearch";
-import { useAuth } from "@/context/AppContext";
-import { useUIStore } from "@/store/useUIStore";
-import type { Group, GroupFilter } from "@/types";
+import { useDebouncedSearch } from "@/shared/hooks/useDebouncedSearch";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { Group, GroupFilter } from "@/shared/model";
 
 export interface GroupRow {
   group: Group;

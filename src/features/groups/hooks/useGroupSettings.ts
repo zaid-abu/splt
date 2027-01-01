@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import * as Haptics from "expo-haptics";
-import { useAuth } from "@/context/AppContext";
-import { useUIStore } from "@/store/useUIStore";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useUIStore } from "@/shared/state/useUIStore";
 import {
   useGroups,
   useUpdateGroupSettings,
@@ -16,9 +16,9 @@ import { useGroupExpenses } from "@/features/expenses/queries/useExpenses";
 import { useGroupSettlements } from "@/features/settlements/queries/useSettlements";
 import { useFriends } from "@/features/friends/queries/useFriends";
 import * as balancesUtil from "@/features/settlements/utils/balances";
-import { useAppToast } from "@/hooks/useAppToast";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import { getGroupPermissions } from "@/features/permissions/contracts";
-import type { Group, SplitMethod } from "@/types";
+import type { Group, SplitMethod } from "@/shared/model";
 import type { GroupPermissions } from "@/features/permissions/contracts";
 
 export interface UseGroupSettingsReturn {

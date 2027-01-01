@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroups, useGroupDetails } from "@/features/groups/queries/useGroups";
 import { useGroupExpenses } from "@/features/expenses/queries/useExpenses";
 import { useGroupSettlements } from "@/features/settlements/queries/useSettlements";
@@ -9,13 +9,13 @@ import { aggregateOpenBalances, orderBalances } from "@/features/money/balances"
 import { getGroupPermissions } from "@/features/permissions/contracts";
 import { buildScheduleSections } from "@/features/recurring/services/readAdapter";
 import { parseGroupView } from "@/features/navigation/phase2Routes";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore } from "@/shared/state/useUIStore";
 import { useUserActivities } from "@/features/activity/queries/useActivities";
-import type { Group, GroupMember, Expense, Activity, GroupInvitation } from "@/types";
+import type { Group, GroupMember, Expense, Activity, GroupInvitation } from "@/shared/model";
 import type { OpenBalance } from "@/features/money/types";
 import type { ScheduleSections } from "@/features/recurring/services/readAdapter";
 import type { GroupPermissions } from "@/features/permissions/contracts";
-import type { GroupView } from "@/types/navigation";
+import type { GroupView } from "@/shared/model/navigation";
 
 export interface SnapshotState<T> {
   data: T | undefined;

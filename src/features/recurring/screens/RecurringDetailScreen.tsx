@@ -4,25 +4,25 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Repeat, ChevronRight } from "lucide-react-native";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { LargeTitle } from "@/components/coral/LargeTitle";
-import { MoneyRow } from "@/components/coral/MoneyRow";
-import { Eyebrow } from "@/components/coral/Eyebrow";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { EmptyState } from "@/components/coral/EmptyState";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { LargeTitle } from "@/shared/ui/material/LargeTitle";
+import { MoneyRow } from "@/shared/ui/material/MoneyRow";
+import { Eyebrow } from "@/shared/ui/material/Eyebrow";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { EmptyState } from "@/shared/ui/material/EmptyState";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
 
 import { useRecurringDetail } from "@/features/recurring/hooks/useRecurringDetail";
 import { useGroups } from "@/features/groups/queries/useGroups";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 
 export default function RecurringDetailScreen(): JSX.Element {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { color } = useUI();
   const { currentUser } = useAuth();
   const { data: groups = [] } = useGroups(currentUser?.id);
@@ -63,8 +63,8 @@ export default function RecurringDetailScreen(): JSX.Element {
   const summary = summaryParts.join(". ") + ".";
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar
         title={recurring?.title ?? "Recurring"}
         onBack={() => handleBack()}
         rightElement={
@@ -314,13 +314,13 @@ export default function RecurringDetailScreen(): JSX.Element {
                     rightElement={
                       occ.status === "pending" ? (
                         <View style={{ flexDirection: "row", gap: 6 }}>
-                          <CoralButton
+                          <MaterialButton
                             label="Skip"
                             onPress={() => handleReviewOccurrence(occ.id, "skip")}
                             variant="text"
                             disabled={isReviewing}
                           />
-                          <CoralButton
+                          <MaterialButton
                             label="Generate"
                             onPress={() => handleReviewOccurrence(occ.id, "generate")}
                             variant="primary"
@@ -337,7 +337,7 @@ export default function RecurringDetailScreen(): JSX.Element {
           )}
 
           <View style={{ marginTop: 26, marginBottom: 40 }}>
-            <CoralButton
+            <MaterialButton
               label={isActive ? "Pause recurring expense" : "Resume recurring expense"}
               onPress={() => handleToggleStatus()}
               variant="danger"
@@ -347,6 +347,6 @@ export default function RecurringDetailScreen(): JSX.Element {
           </View>
         </ScrollView>
       )}
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

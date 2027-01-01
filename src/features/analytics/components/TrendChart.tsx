@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { View, Pressable, Text, useWindowDimensions } from "react-native";
 import { LineChart } from "react-native-gifted-charts";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
-import type { TrendData } from "@/types";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { TrendData } from "@/shared/model";
 
 interface TrendChartProps {
   trendData: TrendData[];
@@ -13,7 +13,7 @@ interface TrendChartProps {
 
 export function TrendChart({ trendData, onLogExpense }: TrendChartProps): JSX.Element {
   const { color, space } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { width } = useWindowDimensions();
 
   const trendChartData = (() => {

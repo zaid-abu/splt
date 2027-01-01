@@ -6,7 +6,7 @@ import type {
   SplitSourceValue,
 } from "@/features/money/types";
 import { calculateSplits, parseMinorInput, validateSplitSources } from "@/features/money/splits";
-import type { ExpenseCategory } from "@/types";
+import type { ExpenseCategory } from "@/shared/model";
 
 export interface ComposerParticipant {
   userId: string;
@@ -45,7 +45,7 @@ export interface ExpenseComposerState {
 export type ExpenseComposerAction =
   | {
       type: "SET_CONTEXT";
-      context: MoneyContext;
+      context?: MoneyContext;
       participants: ComposerParticipant[];
       currency: string;
     }
@@ -303,11 +303,20 @@ export function useExpenseComposer(options?: {
   }, [options]);
 
   const setContext = useCallback(
-    (context: MoneyContext, participants: ComposerParticipant[], currency: string) => {
+    (context: MoneyContext | undefined, participants: ComposerParticipant[], currency: string) => {
       dispatch({ type: "SET_CONTEXT", context, participants, currency });
     },
     []
   );
+
+  const clearContext = useCallback(() => {
+    dispatch({
+      type: "SET_CONTEXT",
+      context: undefined,
+      participants: [],
+      currency: state.currency,
+    });
+  }, [state.currency]);
 
   const setAmount = useCallback((amountInput: string) => {
     dispatch({ type: "SET_AMOUNT", amountInput });
@@ -413,6 +422,7 @@ export function useExpenseComposer(options?: {
     state,
     dispatch,
     setContext,
+    clearContext,
     setAmount,
     setDescription,
     setPaidBy,

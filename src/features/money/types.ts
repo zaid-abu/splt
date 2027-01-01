@@ -1,4 +1,4 @@
-import type { ExpenseCategory } from "@/types";
+import type { ExpenseCategory } from "@/shared/model";
 
 export type MoneySplitMethod = "equal" | "custom" | "percentage" | "shares";
 

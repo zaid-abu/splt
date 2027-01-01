@@ -1,12 +1,12 @@
-import { supabase } from "@/services/supabase/client";
-import type { RecurringExpense, RecurringOccurrence, RecurringFormValues } from "@/types";
+import { supabase } from "@/shared/api/supabase/client";
+import type { RecurringExpense, RecurringOccurrence, RecurringFormValues } from "@/shared/model";
 import {
   mapRecurringExpense,
   mapRecurringOccurrence,
   toRecurringExpenseInsert,
   toRecurringExpenseUpdate,
-} from "@/services/api/mappers";
-import type { Tables } from "@/services/supabase/database.types";
+} from "@/shared/api/mappers";
+import type { Tables } from "@/shared/api/supabase/database.types";
 
 type DbRecurringExpense = Tables<"recurring_expenses">;
 type DbRecurringOccurrence = Tables<"recurring_occurrences">;

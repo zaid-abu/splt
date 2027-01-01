@@ -1,11 +1,11 @@
 import React, { type JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { formatActivityDate } from "@/utils/date";
-import { useUI } from "@/components/ui";
-import type { Expense, User } from "@/types";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { formatActivityDate } from "@/shared/lib/date";
+import { useUI } from "@/shared/ui";
+import type { Expense, User } from "@/shared/model";
 
 interface TransactionRowProps {
   expense: Expense;

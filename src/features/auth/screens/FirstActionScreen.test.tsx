@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 import FirstActionScreen from "./FirstActionScreen";
-import { AuthService } from "@/services/api/auth";
-import type { User } from "@/types";
+import { AuthService } from "@/features/auth/api/auth";
+import type { User } from "@/shared/model";
 
 const mockCompleteActivation = jest.fn();
 const mockToastShow = jest.fn();
@@ -28,12 +28,12 @@ const coralColors = {
   avatarInk: "#1b3c5d",
 };
 
-jest.mock("@/components/coral/CoralButton", () => {
+jest.mock("@/shared/ui/material/MaterialButton", () => {
   const React = require("react");
   const RN = require("react-native");
 
   return {
-    CoralButton: ({ label, onPress, disabled = false, loading = false }: any) =>
+    MaterialButton: ({ label, onPress, disabled = false, loading = false }: any) =>
       React.createElement(
         RN.Pressable,
         {
@@ -54,27 +54,27 @@ jest.mock("@/components/coral/CoralButton", () => {
   };
 });
 
-jest.mock("@/components/coral/CoralScreen", () => {
+jest.mock("@/shared/ui/material/MaterialScreen", () => {
   const React = require("react");
   const RN = require("react-native");
 
   return {
-    CoralScreen: ({ children }: any) =>
+    MaterialScreen: ({ children }: any) =>
       React.createElement(RN.View, { testID: "coral-screen" }, children),
   };
 });
 
-jest.mock("@/components/coral/CoralTopBar", () => {
+jest.mock("@/shared/ui/material/MaterialTopBar", () => {
   const React = require("react");
   const RN = require("react-native");
 
   return {
-    CoralTopBar: ({ title }: any) =>
+    MaterialTopBar: ({ title }: any) =>
       React.createElement(RN.Text, { accessibilityRole: "header" }, title),
   };
 });
 
-jest.mock("@/components/coral/LargeTitle", () => {
+jest.mock("@/shared/ui/material/LargeTitle", () => {
   const React = require("react");
   const RN = require("react-native");
 
@@ -83,19 +83,19 @@ jest.mock("@/components/coral/LargeTitle", () => {
   };
 });
 
-jest.mock("@/components/coral/useCoral", () => ({
-  useCoralColors: () => coralColors,
+jest.mock("@/shared/ui/material/useMaterial", () => ({
+  useMaterialColors: () => coralColors,
 }));
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => mockUseAuth(),
 }));
 
-jest.mock("@/hooks/useAppToast", () => ({
+jest.mock("@/shared/hooks/useAppToast", () => ({
   useAppToast: () => ({ toast: { show: mockToastShow } }),
 }));
 
-jest.mock("@/services/api/auth", () => ({
+jest.mock("@/features/auth/api/auth", () => ({
   AuthService: {
     markActivationSeen: jest.fn(),
   },

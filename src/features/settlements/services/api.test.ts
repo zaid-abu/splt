@@ -1,10 +1,10 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 import { settlementsApi } from "./api";
 import type { SettlementMutationInput } from "@/features/money/types";
 
 const mockReturns = jest.fn().mockResolvedValue({ data: null, error: null });
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: {
     rpc: jest.fn(),
     from: jest.fn(() => ({

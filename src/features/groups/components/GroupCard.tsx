@@ -2,12 +2,12 @@ import React, { type JSX } from "react";
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
 
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { useUI } from "@/components/ui";
-import { MoneyRow } from "@/components/coral";
-import { formatActivityDate } from "@/utils/date";
-import type { Group } from "@/types";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { useUI } from "@/shared/ui";
+import { MoneyRow } from "@/shared/ui/material";
+import { formatActivityDate } from "@/shared/lib/date";
+import type { Group } from "@/shared/model";
 
 interface GroupCardProps {
   group: Group;

@@ -2,11 +2,11 @@ import * as icons from "lucide-react-native";
 import { View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { useUI } from "@/components/ui";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { useUI } from "@/shared/ui";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import type { Group, Expense } from "@/types";
+import type { Group, Expense } from "@/shared/model";
 
 interface SharedGroupWithActivity {
   group: Group;
@@ -21,7 +21,7 @@ export function FriendSharedGroups({
   sharedGroupsWithRecentActivity,
 }: FriendSharedGroupsProps): React.JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const router = useRouter();
 
   return (

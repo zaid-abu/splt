@@ -4,14 +4,14 @@ import { Pressable, Text, View } from "react-native";
 import type { LucideProps } from "lucide-react-native";
 import { CalendarDays, ReceiptText, UserPlus, UsersRound } from "lucide-react-native";
 
-import { CoralButton } from "@/components/coral/CoralButton";
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { LargeTitle } from "@/components/coral/LargeTitle";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { useAuth } from "@/context/AppContext";
-import { useAppToast } from "@/hooks/useAppToast";
-import { AuthService } from "@/services/api/auth";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { LargeTitle } from "@/shared/ui/material/LargeTitle";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { AuthService } from "@/features/auth/api/auth";
 
 const actions: {
   title: string;
@@ -51,7 +51,7 @@ const actions: {
 ];
 
 export default function FirstActionScreen() {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { toast } = useAppToast();
   const { completeActivation, currentUser } = useAuth();
   const [submitting, setSubmitting] = useState<string | null>(null);
@@ -81,8 +81,8 @@ export default function FirstActionScreen() {
   };
 
   return (
-    <CoralScreen>
-      <CoralTopBar title="Make Splt yours" />
+    <MaterialScreen>
+      <MaterialTopBar title="Make Splt yours" />
       <LargeTitle>What would help first?</LargeTitle>
       <Text
         style={{
@@ -158,7 +158,7 @@ export default function FirstActionScreen() {
         })}
       </View>
       <View style={{ marginTop: 18 }}>
-        <CoralButton
+        <MaterialButton
           label="Skip for now"
           variant="secondary"
           onPress={() => void continueTo("/home")}
@@ -166,6 +166,6 @@ export default function FirstActionScreen() {
           disabled={submitting !== null && submitting !== "/home"}
         />
       </View>
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

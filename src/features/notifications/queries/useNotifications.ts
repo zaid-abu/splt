@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/services/supabase/client";
-import { queryKeys } from "@/queries/keys";
-import { mapNotification } from "@/services/api/mappers";
-import type { Tables } from "@/services/supabase/database.types";
+import { supabase } from "@/shared/api/supabase/client";
+import { queryKeys } from "@/shared/query/keys";
+import { mapNotification } from "@/shared/api/mappers";
+import type { Tables } from "@/shared/api/supabase/database.types";
 
 export function useNotifications(userId?: string) {
   return useQuery({

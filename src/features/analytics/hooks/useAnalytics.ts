@@ -1,6 +1,12 @@
 import { useMemo } from "react";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
-import type { Expense, ExpenseCategory, AnalyticsPeriod, CategoryData, TrendData } from "@/types";
+import type {
+  Expense,
+  ExpenseCategory,
+  AnalyticsPeriod,
+  CategoryData,
+  TrendData,
+} from "@/shared/model";
 import dayjs from "dayjs";
 
 export type AnalyticsExpense = Expense & { myShareInPrefCurrency: number };

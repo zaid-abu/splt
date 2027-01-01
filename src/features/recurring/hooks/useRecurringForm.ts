@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import {
   useRecurringExpense,
   useCreateRecurringExpense,
   useUpdateRecurringExpense,
 } from "@/features/recurring/queries/useRecurringExpenses";
-import { useAppToast } from "@/hooks/useAppToast";
-import { RecurringSplitConfig, RecurringFormValues, type Group } from "@/types";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { RecurringSplitConfig, RecurringFormValues, type Group } from "@/shared/model";
 
 export interface UseRecurringFormReturn {
   mode: "create" | "edit";

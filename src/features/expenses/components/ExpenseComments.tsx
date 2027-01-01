@@ -3,11 +3,11 @@ import { useState } from "react";
 import { View, Pressable, TextInput, Text, ActivityIndicator } from "react-native";
 import * as Haptics from "expo-haptics";
 import * as icons from "lucide-react-native";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { ErrorState } from "@/components/ui/ErrorState";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { useAppToast } from "@/hooks/useAppToast";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { ErrorState } from "@/shared/ui/primitives/ErrorState";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import {
   useExpenseComments,
   useAddComment,
@@ -46,7 +46,7 @@ export function ExpenseComments({
   groupCreatedBy,
 }: ExpenseCommentsProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { toast } = useAppToast();
   const { data: comments = [], isLoading, isError, refetch } = useExpenseComments(expenseId);
   const { mutateAsync: addComment } = useAddComment();

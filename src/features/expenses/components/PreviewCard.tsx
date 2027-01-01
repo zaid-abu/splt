@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { View, Text } from "react-native";
-import { Card } from "@/components/ui/Card";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
+import { Card } from "@/shared/ui/primitives/Card";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
 import { styles } from "@/features/expenses/utils/styles";
-import type { SplitMethod } from "@/types";
+import type { SplitMethod } from "@/shared/model";
 import { PreviewCell } from "@/features/expenses/components/PreviewCell";
 
 export function PreviewCard({

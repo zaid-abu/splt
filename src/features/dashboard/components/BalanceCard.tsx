@@ -4,10 +4,10 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { BalanceHero, StatPair, Eyebrow, useCoralColors } from "@/components/coral";
-import type { User } from "@/types";
+import { useUI } from "@/shared/ui";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { BalanceHero, StatPair, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { User } from "@/shared/model";
 
 export interface BalanceCardProps {
   youOwe: number;
@@ -33,7 +33,7 @@ export function BalanceCard({
   onViewBalancesPress,
 }: BalanceCardProps): JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const isAllSettled = youOwe === 0 && owedToYou === 0;
   const netBalance = owedToYou - youOwe;
   const netBalanceLabel =

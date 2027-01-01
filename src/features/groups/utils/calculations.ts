@@ -1,4 +1,4 @@
-import type { Expense } from "@/types";
+import type { Expense } from "@/shared/model";
 import type { CurrencyConverter } from "@/features/settlements/utils/balances";
 
 export function calculateTotalGroupExpenses(

@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { useUI, FilterPill } from "@/components/ui";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { formatActivityDate } from "@/utils/date";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import type { Expense } from "@/types";
+import { useUI, FilterPill } from "@/shared/ui";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { formatActivityDate } from "@/shared/lib/date";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { Expense } from "@/shared/model";
 
 type LucideIcon = React.ComponentType<{
   size?: number;
@@ -57,7 +57,7 @@ export function DashboardRecentActivity({
   onAddExpense,
 }: DashboardRecentActivityProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 24 }}>

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useMemo } from "react";
 import type { JSX, ReactNode } from "react";
 import { View } from "react-native";
-import { randomUUID } from "@/utils/randomUUID";
+import { randomUUID } from "@/shared/lib/randomUUID";
 
 type ToastOptions = {
   label?: string;

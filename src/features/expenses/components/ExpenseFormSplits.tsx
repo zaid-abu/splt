@@ -2,10 +2,10 @@ import React from "react";
 import { View, ScrollView, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { SectionLabel, useUI } from "@/components/ui";
-import type { ExpenseCategory, SplitMethod, User } from "@/types";
-import { EXPENSE_CATEGORIES } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { SectionLabel, useUI } from "@/shared/ui";
+import type { ExpenseCategory, SplitMethod, User } from "@/shared/model";
+import { EXPENSE_CATEGORIES } from "@/shared/model";
 
 const SPLIT_METHODS: { key: SplitMethod; label: string; desc: string }[] = [
   { key: "equal", label: "Equal", desc: "Divide equally" },

@@ -1,6 +1,6 @@
 import { View, ScrollView } from "react-native";
-import { SearchField, FilterPill, useUI } from "@/components/ui";
-import type { FriendFilter } from "@/types";
+import { SearchField, FilterPill, useUI } from "@/shared/ui";
+import type { FriendFilter } from "@/shared/model";
 
 interface FriendsSearchFilterProps {
   search: string;

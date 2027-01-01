@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { View, Pressable, Image, Text } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { useUI } from "@/components/ui";
-import { BalanceHero, StatPair } from "@/components/coral";
-import type { Expense, User } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { useUI } from "@/shared/ui";
+import { BalanceHero, StatPair } from "@/shared/ui/material";
+import type { Expense, User } from "@/shared/model";
 
 interface ExpenseSummaryProps {
   categoryLabel: string;

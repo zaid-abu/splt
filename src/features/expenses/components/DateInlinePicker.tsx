@@ -3,7 +3,7 @@ import { Pressable, View, Text } from "react-native";
 import * as icons from "lucide-react-native";
 import dayjs from "dayjs";
 import DateTimePicker from "react-native-ui-datepicker";
-import { useUI } from "@/components/ui";
+import { useUI } from "@/shared/ui";
 import { styles } from "@/features/expenses/utils/styles";
 
 export function DateInlinePicker({

@@ -1,8 +1,8 @@
 import { useReducer, useCallback, useRef } from "react";
 import { useCreateSettlement } from "@/features/settlements/queries/useSettlements";
 import { parseMinorInput, minorToMajor } from "@/features/money/splits";
-import { randomUUID } from "@/utils/randomUUID";
-import type { Settlement } from "@/types";
+import { randomUUID } from "@/shared/lib/randomUUID";
+import type { Settlement } from "@/shared/model";
 import type { MoneyContext, SettlementMutationInput } from "@/features/money/types";
 
 export type SettlementMethod = "cash" | "bank_transfer" | "other";

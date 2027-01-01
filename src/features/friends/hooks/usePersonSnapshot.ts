@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useFriends, useAllFriendships } from "@/features/friends/queries/useFriends";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
@@ -10,8 +10,8 @@ import {
   orderBalances,
 } from "@/features/money/balances";
 import { getRelationshipPermissions } from "@/features/permissions/contracts";
-import { useUIStore } from "@/store/useUIStore";
-import type { User, Friendship, Group, Expense, Settlement, Activity } from "@/types";
+import { useUIStore } from "@/shared/state/useUIStore";
+import type { User, Friendship, Group, Expense, Settlement, Activity } from "@/shared/model";
 import type { OpenBalance } from "@/features/money/types";
 import type { RelationshipPermissions } from "@/features/permissions/contracts";
 

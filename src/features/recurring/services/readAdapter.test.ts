@@ -4,7 +4,7 @@ import {
   type ScheduleReadItem,
   type RecurringReadInput,
 } from "./readAdapter";
-import type { RecurringExpense, RecurringOccurrence } from "@/types";
+import type { RecurringExpense, RecurringOccurrence } from "@/shared/model";
 
 const baseRecurring: RecurringExpense = {
   id: "re-1",

@@ -1,1 +1,1 @@
-export { default as AnalyticsScreen } from "./screens-v2/AnalyticsScreen";
+export { default as AnalyticsScreen } from "./screens/AnalyticsScreen";

@@ -1,7 +1,7 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 import { recurringApi } from "./recurringApi";
 
-jest.mock("@/services/supabase/client", () => ({
+jest.mock("@/shared/api/supabase/client", () => ({
   supabase: {
     rpc: jest.fn(),
     from: jest.fn(),

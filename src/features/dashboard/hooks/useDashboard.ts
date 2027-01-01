@@ -5,9 +5,9 @@ import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import * as Haptics from "expo-haptics";
 import { SHELL_HREFS, settlementHref } from "@/features/navigation/shell";
 
-import type { User, Group, Expense, Currency } from "@/types";
-import { useAuth } from "@/context/AppContext";
-import { useUIStore } from "@/store/useUIStore";
+import type { User, Group, Expense, Currency } from "@/shared/model";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useUIStore } from "@/shared/state/useUIStore";
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useFriends } from "@/features/friends/queries/useFriends";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";

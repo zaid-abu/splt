@@ -9,8 +9,8 @@ import {
   useDeleteRecurringExpense,
   useReviewOccurrence,
 } from "@/features/recurring/queries/useRecurringExpenses";
-import { queryKeys } from "@/queries/keys";
-import type { RecurringExpense } from "@/types";
+import { queryKeys } from "@/shared/query/keys";
+import type { RecurringExpense } from "@/shared/model";
 
 export interface UseRecurringDetailReturn {
   recurring: RecurringExpense | undefined;

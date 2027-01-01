@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { queryKeys } from "@/queries/keys";
+import { queryKeys } from "@/shared/query/keys";
 import { recurringApi } from "@/features/recurring/services/recurringApi";
-import type { RecurringFormValues } from "@/types";
+import type { RecurringFormValues } from "@/shared/model";
 
 export function useRecurringExpenses(userId: string | undefined) {
   return useQuery({

@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
-import { useUI } from "@/components/ui";
-import { BalanceHero, StatPair } from "@/components/coral";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { BalanceHero, StatPair } from "@/shared/ui/material";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 
 interface FriendsSummaryProps {
   totalOwedToMe: number;

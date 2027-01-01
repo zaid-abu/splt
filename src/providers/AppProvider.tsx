@@ -6,11 +6,11 @@ import { Appearance, Platform } from "react-native";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { QueryClientProvider } from "@tanstack/react-query";
 
-import { AuthProvider } from "@/context/AppContext";
+import { AuthProvider } from "@/shared/state/AuthContext";
 import { AuthLifecycleGuard } from "@/features/auth/components/AuthLifecycleGuard";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore } from "@/shared/state/useUIStore";
 import { queryClient } from "@/lib/queryClient";
-import { GlobalQueryToast } from "@/components/feedback/GlobalQueryToast";
+import { GlobalQueryToast } from "@/shared/ui/feedback/GlobalQueryToast";
 import { ToastProvider } from "@/providers/ToastProvider";
 
 interface AppProviderProps {

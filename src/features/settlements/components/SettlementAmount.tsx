@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { View, Pressable, TextInput, Text } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 
 interface SettlementAmountProps {
   amountStr: string;
@@ -28,7 +28,7 @@ export function SettlementAmount({
   onSetHalfBalance,
 }: SettlementAmountProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <Animated.View

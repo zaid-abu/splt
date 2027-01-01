@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { View, Pressable, Text, Switch } from "react-native";
-import { CurrencySelector } from "@/components/forms/CurrencySelector";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
-import { CURRENCIES } from "@/types";
-import type { SplitMethod } from "@/types";
+import { CurrencySelector } from "@/shared/ui/forms/CurrencySelector";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { CURRENCIES } from "@/shared/model";
+import type { SplitMethod } from "@/shared/model";
 
 export interface GroupFinanceSectionProps {
   currencyCode: string;
@@ -24,7 +24,7 @@ export function GroupFinanceSection({
   onSimplifyDebtsChange,
 }: GroupFinanceSectionProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const currency = CURRENCIES.find((c) => c.code === currencyCode) ?? CURRENCIES[0];
 
   return (

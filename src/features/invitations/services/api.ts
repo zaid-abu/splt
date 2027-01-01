@@ -1,4 +1,4 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 
 export interface PrivateInviteLink {
   inviteId: string;

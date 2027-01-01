@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { LIGHT_COLORS, RADIUS } from "@/components/ui";
+import { LIGHT_COLORS, RADIUS } from "@/shared/ui";
 
 export let styles = createNewExpenseStyles();
 

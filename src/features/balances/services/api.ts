@@ -1,4 +1,4 @@
-import { supabase } from "@/services/supabase/client";
+import { supabase } from "@/shared/api/supabase/client";
 import type { OpenBalance } from "@/features/money/types";
 
 function mapOpenBalanceRow(row: {

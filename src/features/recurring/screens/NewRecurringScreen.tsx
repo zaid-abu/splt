@@ -3,18 +3,18 @@ import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 
-import { CoralScreen } from "@/components/coral/CoralScreen";
-import { CoralTopBar } from "@/components/coral/CoralTopBar";
-import { CoralField } from "@/components/coral/CoralField";
-import { CoralSegment } from "@/components/coral/CoralSegment";
-import { CoralSelect, type SelectOption } from "@/components/coral/CoralSelect";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { useUI } from "@/components/ui";
+import { MaterialScreen } from "@/shared/ui/material/MaterialScreen";
+import { MaterialTopBar } from "@/shared/ui/material/MaterialTopBar";
+import { MaterialField } from "@/shared/ui/material/MaterialField";
+import { MaterialSegment } from "@/shared/ui/material/MaterialSegment";
+import { MaterialSelect, type SelectOption } from "@/shared/ui/material/MaterialSelect";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { useUI } from "@/shared/ui";
 
 import { useRecurringForm } from "@/features/recurring/hooks/useRecurringForm";
-import { useAuth } from "@/context/AppContext";
-import { CURRENCIES } from "@/types";
+import { useAuth } from "@/shared/state/AuthContext";
+import { CURRENCIES } from "@/shared/model";
 
 const FREQUENCY_OPTIONS = [
   { label: "Weekly", value: "weekly" },
@@ -62,7 +62,7 @@ export default function NewRecurringScreen(): JSX.Element {
     id?: string;
   }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { color } = useUI();
   const { currentUser } = useAuth();
 
@@ -109,8 +109,8 @@ export default function NewRecurringScreen(): JSX.Element {
     : [];
 
   return (
-    <CoralScreen scroll={false}>
-      <CoralTopBar
+    <MaterialScreen scroll={false}>
+      <MaterialTopBar
         title={mode === "create" ? "Add recurring" : "Edit recurring"}
         onBack={() => handleBack()}
       />
@@ -124,7 +124,7 @@ export default function NewRecurringScreen(): JSX.Element {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 40 }}
         >
-          <CoralField
+          <MaterialField
             label="Title"
             placeholder="e.g. Monthly rent"
             value={formValues.title}
@@ -133,7 +133,7 @@ export default function NewRecurringScreen(): JSX.Element {
           />
 
           <View style={{ marginTop: 18 }}>
-            <CoralField
+            <MaterialField
               label="Amount (leave empty if variable)"
               placeholder="0.00"
               value={formValues.amount?.toString() ?? ""}
@@ -146,7 +146,7 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
 
           <View style={{ marginTop: 18 }}>
-            <CoralSelect
+            <MaterialSelect
               label="Currency"
               options={currencyOptions}
               value={formValues.currencyCode}
@@ -156,7 +156,7 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
 
           <View style={{ marginTop: 18 }}>
-            <CoralSelect
+            <MaterialSelect
               label="Group"
               options={groupOptions}
               value={formValues.groupId ?? undefined}
@@ -179,7 +179,7 @@ export default function NewRecurringScreen(): JSX.Element {
 
           {selectedGroup && (
             <View style={{ marginTop: 18 }}>
-              <CoralSelect
+              <MaterialSelect
                 label="Paid by"
                 options={paidByOptions}
                 value={formValues.paidByUserId ?? undefined}
@@ -213,7 +213,7 @@ export default function NewRecurringScreen(): JSX.Element {
             >
               Split method
             </Text>
-            <CoralSegment
+            <MaterialSegment
               options={SPLIT_METHOD_OPTIONS}
               selected={formValues.splitMethod}
               onSelect={(value) => setField("splitMethod", value as typeof formValues.splitMethod)}
@@ -232,7 +232,7 @@ export default function NewRecurringScreen(): JSX.Element {
             >
               Frequency
             </Text>
-            <CoralSegment
+            <MaterialSegment
               options={FREQUENCY_OPTIONS}
               selected={formValues.frequency}
               onSelect={(value) => setField("frequency", value as typeof formValues.frequency)}
@@ -240,7 +240,7 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
 
           <View style={{ marginTop: 18 }}>
-            <CoralField
+            <MaterialField
               label="Interval"
               placeholder="1"
               value={formValues.intervalValue.toString()}
@@ -255,7 +255,7 @@ export default function NewRecurringScreen(): JSX.Element {
 
           {formValues.frequency === "weekly" && (
             <View style={{ marginTop: 18 }}>
-              <CoralSelect
+              <MaterialSelect
                 label="Day of week"
                 options={DAYS_OF_WEEK_OPTIONS}
                 value={formValues.dayOfWeek?.toString() ?? undefined}
@@ -267,7 +267,7 @@ export default function NewRecurringScreen(): JSX.Element {
 
           {(formValues.frequency === "monthly" || formValues.frequency === "yearly") && (
             <View style={{ marginTop: 18 }}>
-              <CoralSelect
+              <MaterialSelect
                 label="Day of month"
                 options={DAY_OF_MONTH_OPTIONS}
                 value={formValues.dayOfMonth?.toString()}
@@ -278,7 +278,7 @@ export default function NewRecurringScreen(): JSX.Element {
           )}
 
           <View style={{ marginTop: 18 }}>
-            <CoralField
+            <MaterialField
               label="Start date"
               placeholder="YYYY-MM-DD"
               value={formValues.startDate}
@@ -288,7 +288,7 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
 
           <View style={{ marginTop: 18 }}>
-            <CoralSelect
+            <MaterialSelect
               label="Reminder days before"
               options={REMINDER_OPTIONS}
               value={formValues.reminderDaysBefore?.toString()}
@@ -311,7 +311,7 @@ export default function NewRecurringScreen(): JSX.Element {
             >
               Auto-post
             </Text>
-            <CoralSegment
+            <MaterialSegment
               options={AUTO_POST_OPTIONS}
               selected={formValues.autoPost ? "on" : "off"}
               onSelect={(value) => setField("autoPost", value === "on")}
@@ -319,7 +319,7 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
 
           <View style={{ marginTop: 28 }}>
-            <CoralButton
+            <MaterialButton
               label={mode === "create" ? "Create" : "Update"}
               onPress={onSubmit}
               variant="primary"
@@ -329,6 +329,6 @@ export default function NewRecurringScreen(): JSX.Element {
           </View>
         </ScrollView>
       )}
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

@@ -1,9 +1,9 @@
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { useUI } from "@/components/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { useUI } from "@/shared/ui";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import type { Activity } from "@/types";
+import type { Activity } from "@/shared/model";
 
 interface FriendRecentActivityProps {
   sharedActivities: Activity[];
@@ -13,7 +13,7 @@ export function FriendRecentActivity({
   sharedActivities,
 }: FriendRecentActivityProps): React.JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <Animated.View

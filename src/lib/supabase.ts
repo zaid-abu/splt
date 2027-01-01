@@ -1,1 +1,1 @@
-export { supabase } from "@/services/supabase/client";
+export { supabase } from "@/shared/api/supabase/client";

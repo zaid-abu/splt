@@ -2,10 +2,10 @@ import { useMemo, useCallback, useState } from "react";
 import type { JSX } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import * as Haptics from "expo-haptics";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { CoralSegment } from "@/components/coral/CoralSegment";
-import { CoralButton } from "@/components/coral/CoralButton";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { MaterialSegment } from "@/shared/ui/material/MaterialSegment";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 import {
   calculateSplits,
   parseMinorInput,
@@ -13,7 +13,7 @@ import {
   minorToMajor,
 } from "@/features/money/splits";
 import type { MoneySplitMethod } from "@/features/money/types";
-import { getCurrencySymbol } from "@/components/ui/AmountDisplay";
+import { getCurrencySymbol } from "@/shared/ui/primitives/AmountDisplay";
 import type { ExpenseComposerState, ComposerParticipant } from "../hooks/useExpenseComposer";
 
 const SPLIT_METHODS = [
@@ -38,7 +38,7 @@ export function ExpenseSplitEditor({
   onSourceChange,
   onApply,
 }: ExpenseSplitEditorProps): JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   const activeParticipants = state.participants;
 
@@ -162,7 +162,7 @@ export function ExpenseSplitEditor({
 
   return (
     <View style={{ gap: 16 }}>
-      <CoralSegment
+      <MaterialSegment
         options={SPLIT_METHODS}
         selected={state.splitMethod}
         onSelect={handleSplitMethodChange}
@@ -436,7 +436,7 @@ export function ExpenseSplitEditor({
         )}
       </View>
 
-      <CoralButton
+      <MaterialButton
         label="Apply Split"
         onPress={handleApply}
         variant="primary"

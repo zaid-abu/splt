@@ -3,8 +3,13 @@ import { View, Text, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 
-import { CoralScreen, CoralTopBar, CoralButton, useCoralColors } from "@/components/coral";
-import { useAppToast } from "@/hooks/useAppToast";
+import {
+  MaterialScreen,
+  MaterialTopBar,
+  MaterialButton,
+  useMaterialColors,
+} from "@/shared/ui/material";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import { invitationsApi, type InviteResolution } from "@/features/invitations/services/api";
 import { clearPendingInviteToken } from "@/features/invitations/services/pendingInvite";
 
@@ -18,7 +23,7 @@ type ResolveState =
 export default function InviteRedemptionScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const router = useRouter();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const { toast } = useAppToast();
   const [state, setState] = useState<ResolveState>({ phase: "loading" });
 
@@ -165,7 +170,7 @@ export default function InviteRedemptionScreen() {
                     Invite expires {resolution.expiresAt.toLocaleDateString()}
                   </Text>
                 )}
-                <CoralButton label="Accept Invite" onPress={handleAccept} />
+                <MaterialButton label="Accept Invite" onPress={handleAccept} />
               </View>
             );
 
@@ -433,16 +438,16 @@ export default function InviteRedemptionScreen() {
             >
               {state.message}
             </Text>
-            <CoralButton label="Try Again" onPress={() => void resolve()} variant="secondary" />
+            <MaterialButton label="Try Again" onPress={() => void resolve()} variant="secondary" />
           </View>
         );
     }
   };
 
   return (
-    <CoralScreen>
-      <CoralTopBar title="Invite" onBack={() => router.back()} />
+    <MaterialScreen>
+      <MaterialTopBar title="Invite" onBack={() => router.back()} />
       {renderBody()}
-    </CoralScreen>
+    </MaterialScreen>
   );
 }

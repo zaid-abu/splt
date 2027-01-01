@@ -3,9 +3,9 @@ import { View, Pressable, ScrollView, Text } from "react-native";
 import Animated, { FadeInDown, FadeIn } from "react-native-reanimated";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 
 interface FriendOption {
   friendId: string;
@@ -47,7 +47,7 @@ export function SettlementParties({
   onSelectFriend,
 }: SettlementPartiesProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <Animated.View

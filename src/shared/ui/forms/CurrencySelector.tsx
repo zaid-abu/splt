@@ -1,0 +1,580 @@
+import React, { memo, useCallback, useMemo, useRef, useState } from "react";
+import { Keyboard, StyleSheet, View, Pressable, Text } from "react-native";
+import {
+  BottomSheetBackdrop,
+  BottomSheetFlatList,
+  BottomSheetModal,
+  BottomSheetTextInput,
+} from "@gorhom/bottom-sheet";
+import * as Haptics from "expo-haptics";
+import * as icons from "lucide-react-native";
+import { useUI } from "@/shared/ui";
+import { useUIStore } from "@/shared/state/useUIStore";
+
+import type { Currency } from "@/shared/model";
+import { CURRENCIES } from "@/shared/model";
+
+const POPULAR_CODES = ["USD", "EUR", "GBP", "INR", "JPY"];
+
+function createCurrencyStyles(
+  color: ReturnType<typeof useUI>["color"],
+  radius: ReturnType<typeof useUI>["radius"],
+  _isDarkMode?: boolean
+) {
+  return StyleSheet.create({
+    container: {
+      gap: 8,
+    },
+    label: {
+      marginLeft: 4,
+      fontSize: 11,
+      letterSpacing: 1.2,
+      color: color.muted,
+      fontFamily: "InstrumentSans_600SemiBold",
+      textTransform: "uppercase",
+    },
+    triggerContainer: {
+      minHeight: 72,
+      paddingHorizontal: 16,
+      paddingVertical: 14,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: color.border,
+      backgroundColor: "rgba(255, 255, 255, 0.7)",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 12,
+    },
+    triggerLeft: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 14,
+    },
+    triggerSymbolShell: {
+      width: 52,
+      height: 48,
+      borderRadius: 18,
+      backgroundColor: color.control,
+      borderWidth: 1,
+      borderColor: color.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    triggerSymbolText: {
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    triggerTextWrap: {
+      flex: 1,
+      gap: 2,
+    },
+    triggerCodeText: {
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    triggerNameText: {
+      fontSize: 14,
+      color: color.muted,
+      fontFamily: "InstrumentSans_500Medium",
+    },
+    triggerAdornment: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    triggerChangeText: {
+      fontSize: 13,
+      color: color.brand,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    modalContent: {
+      flex: 1,
+      paddingHorizontal: 24,
+      paddingTop: 8,
+    },
+    headerBlock: {
+      marginBottom: 18,
+    },
+    modalTitle: {
+      fontSize: 24,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    modalSubtitle: {
+      marginTop: 8,
+      fontSize: 14,
+      lineHeight: 20,
+      color: color.muted,
+      fontFamily: "InstrumentSans_500Medium",
+    },
+    searchCard: {
+      height: 52,
+      marginBottom: 18,
+      paddingHorizontal: 16,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: color.border,
+      backgroundColor: "rgba(255, 255, 255, 0.5)",
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+    },
+    searchInput: {
+      flex: 1,
+      paddingVertical: 0,
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_500Medium",
+    },
+    listContent: {
+      paddingBottom: 40,
+    },
+    sectionLabel: {
+      marginTop: 8,
+      marginBottom: 10,
+      fontSize: 11,
+      letterSpacing: 1.2,
+      color: color.muted,
+      fontFamily: "InstrumentSans_600SemiBold",
+      textTransform: "uppercase",
+    },
+    itemContainer: {
+      minHeight: 76,
+      marginBottom: 10,
+      paddingHorizontal: 16,
+      paddingVertical: 14,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: color.border,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 12,
+    },
+    itemCurrent: {
+      backgroundColor: "rgba(255, 255, 255, 0.45)",
+    },
+    itemSelected: {
+      borderColor: color.text,
+      backgroundColor: "rgba(255, 255, 255, 0.45)",
+    },
+    itemLeft: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 14,
+    },
+    symbolShell: {
+      width: 52,
+      height: 48,
+      borderRadius: 18,
+      backgroundColor: color.control,
+      borderWidth: 1,
+      borderColor: color.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    symbolShellCurrent: {
+      backgroundColor: color.subtle,
+    },
+    symbolShellSelected: {
+      backgroundColor: color.text,
+      borderColor: color.text,
+    },
+    symbolText: {
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    symbolTextSelected: {
+      color: color.textInverse,
+    },
+    textContainer: {
+      flex: 1,
+      paddingRight: 8,
+    },
+    codeRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      flexWrap: "wrap",
+    },
+    codeText: {
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    nameText: {
+      marginTop: 3,
+      fontSize: 14,
+      color: color.muted,
+      fontFamily: "InstrumentSans_500Medium",
+    },
+    metaPill: {
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderRadius: radius.pill,
+      backgroundColor: color.control,
+      borderWidth: 1,
+      borderColor: color.border,
+    },
+    metaPillText: {
+      fontSize: 11,
+      color: color.muted,
+      fontFamily: "InstrumentSans_600SemiBold",
+      textTransform: "uppercase",
+      letterSpacing: 1,
+    },
+    selectedBadge: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      backgroundColor: color.text,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    emptyCard: {
+      marginTop: 8,
+      paddingHorizontal: 20,
+      paddingVertical: 24,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: color.border,
+      backgroundColor: color.surface,
+      alignItems: "center",
+    },
+    emptyTitle: {
+      fontSize: 16,
+      color: color.text,
+      fontFamily: "InstrumentSans_600SemiBold",
+    },
+    emptyText: {
+      marginTop: 6,
+      fontSize: 14,
+      color: color.muted,
+      fontFamily: "InstrumentSans_500Medium",
+      textAlign: "center",
+    },
+  });
+}
+
+interface CurrencySelectorProps {
+  value: string;
+  onChange: (currency: Currency) => void;
+  label?: string;
+}
+
+type CurrencyListEntry =
+  | { key: string; type: "section"; label: string }
+  | { key: string; type: "currency"; currency: Currency; emphasis?: "current" | "popular" };
+
+const CurrencyListItem = memo(
+  ({
+    currency,
+    isSelected,
+    emphasis,
+    onPress,
+    styles,
+  }: {
+    currency: Currency;
+    isSelected: boolean;
+    emphasis?: "current" | "popular";
+    onPress: (currency: Currency) => void;
+    styles: ReturnType<typeof createCurrencyStyles>;
+  }) => {
+    const { color } = useUI();
+    const isCurrent = emphasis === "current";
+
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          Haptics.selectionAsync();
+          onPress(currency);
+        }}
+      >
+        <View
+          style={[
+            styles.itemContainer,
+            isCurrent && styles.itemCurrent,
+            isSelected && styles.itemSelected,
+          ]}
+        >
+          <View style={styles.itemLeft}>
+            <View
+              style={[
+                styles.symbolShell,
+                isCurrent && styles.symbolShellCurrent,
+                isSelected && styles.symbolShellSelected,
+              ]}
+            >
+              <Text style={[styles.symbolText, isSelected && styles.symbolTextSelected]}>
+                {currency.symbol}
+              </Text>
+            </View>
+
+            <View style={styles.textContainer}>
+              <View style={styles.codeRow}>
+                <Text style={styles.codeText}>{currency.code}</Text>
+                {isCurrent && !isSelected ? (
+                  <View style={styles.metaPill}>
+                    <Text style={styles.metaPillText}>Current</Text>
+                  </View>
+                ) : null}
+                {emphasis === "popular" && !isCurrent && !isSelected ? (
+                  <View style={styles.metaPill}>
+                    <Text style={styles.metaPillText}>Popular</Text>
+                  </View>
+                ) : null}
+              </View>
+              <Text style={styles.nameText}>{currency.name}</Text>
+            </View>
+          </View>
+
+          {isSelected ? (
+            <View style={styles.selectedBadge}>
+              <icons.Check size={14} color={color.textInverse} strokeWidth={2.4} />
+            </View>
+          ) : (
+            <icons.ChevronRight size={18} color={color.muted} strokeWidth={1.75} />
+          )}
+        </View>
+      </Pressable>
+    );
+  },
+  (prevProps, nextProps) =>
+    prevProps.styles === nextProps.styles &&
+    prevProps.isSelected === nextProps.isSelected &&
+    prevProps.emphasis === nextProps.emphasis
+);
+
+CurrencyListItem.displayName = "CurrencyListItem";
+
+export function CurrencySelector({
+  value,
+  onChange,
+  label,
+}: CurrencySelectorProps): React.JSX.Element {
+  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+  const [search, setSearch] = useState("");
+  const isDarkMode = useUIStore((s) => s.isDarkMode);
+  const { color, radius } = useUI();
+  const styles = useMemo(
+    () => createCurrencyStyles(color, radius, isDarkMode),
+    [color, radius, isDarkMode]
+  );
+
+  const selectedCurrency = CURRENCIES.find((currency) => currency.code === value) ?? CURRENCIES[0];
+
+  const filteredCurrencies = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return CURRENCIES;
+
+    return CURRENCIES.filter((currency) => {
+      const haystack = [currency.code, currency.name, currency.symbol].join(" ").toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [search]);
+
+  const listData = useMemo<CurrencyListEntry[]>(() => {
+    if (search.trim()) {
+      return [
+        { key: "section-results", type: "section", label: "Results" },
+        ...filteredCurrencies.map((currency) => ({
+          key: currency.code,
+          type: "currency" as const,
+          currency,
+          emphasis: currency.code === selectedCurrency.code ? "current" : undefined,
+        })),
+      ];
+    }
+
+    const popularSet = new Set(POPULAR_CODES);
+    const currentSection = [
+      {
+        key: selectedCurrency.code,
+        type: "currency" as const,
+        currency: selectedCurrency,
+        emphasis: "current" as const,
+      },
+    ];
+    const popularSection = CURRENCIES.filter(
+      (currency) => popularSet.has(currency.code) && currency.code !== selectedCurrency.code
+    ).map((currency) => ({
+      key: `popular-${currency.code}`,
+      type: "currency" as const,
+      currency,
+      emphasis: "popular" as const,
+    }));
+    const allSection = CURRENCIES.filter(
+      (currency) => currency.code !== selectedCurrency.code && !popularSet.has(currency.code)
+    ).map((currency) => ({
+      key: `all-${currency.code}`,
+      type: "currency" as const,
+      currency,
+    }));
+
+    return [
+      { key: "section-current", type: "section", label: "Current currency" },
+      ...currentSection,
+      { key: "section-popular", type: "section", label: "Popular picks" },
+      ...popularSection,
+      { key: "section-all", type: "section", label: "All currencies" },
+      ...allSection,
+    ];
+  }, [filteredCurrencies, search, selectedCurrency]);
+
+  const handlePresentModalPress = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    Keyboard.dismiss();
+    setTimeout(() => {
+      bottomSheetModalRef.current?.present();
+    }, 150);
+  }, []);
+
+  const handleSheetChanges = useCallback((index: number) => {
+    if (index === -1) {
+      setSearch("");
+    }
+  }, []);
+
+  const renderBackdrop = useCallback(
+    (props: any) => (
+      <BottomSheetBackdrop
+        {...props}
+        disappearsOnIndex={-1}
+        appearsOnIndex={0}
+        opacity={0.4}
+        pressBehavior="close"
+      />
+    ),
+    []
+  );
+
+  const handleSelect = useCallback(
+    (currency: Currency) => {
+      onChange(currency);
+      bottomSheetModalRef.current?.dismiss();
+    },
+    [onChange]
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: CurrencyListEntry }) => {
+      if (item.type === "section") {
+        return <Text style={styles.sectionLabel}>{item.label}</Text>;
+      }
+
+      return (
+        <CurrencyListItem
+          styles={styles}
+          currency={item.currency}
+          isSelected={item.currency.code === value}
+          emphasis={item.emphasis}
+          onPress={handleSelect}
+        />
+      );
+    },
+    [handleSelect, value, styles]
+  );
+
+  return (
+    <View style={styles.container}>
+      {label ? <Text style={styles.label}>{label}</Text> : null}
+
+      <Pressable accessibilityRole="button" onPress={handlePresentModalPress}>
+        <View
+          style={{
+            borderRadius: radius.lg,
+            overflow: "hidden",
+            backgroundColor: color.surface,
+            borderWidth: 1,
+            borderColor: color.border,
+          }}
+        >
+          <View style={[styles.triggerContainer, { backgroundColor: "transparent" }]}>
+            <View style={styles.triggerLeft}>
+              <View style={styles.triggerSymbolShell}>
+                <Text style={styles.triggerSymbolText}>{selectedCurrency.symbol}</Text>
+              </View>
+
+              <View style={styles.triggerTextWrap}>
+                <Text style={styles.triggerCodeText}>{selectedCurrency.code}</Text>
+                <Text numberOfLines={1} style={styles.triggerNameText}>
+                  {selectedCurrency.name}
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.triggerAdornment}>
+              <Text style={styles.triggerChangeText}>Change</Text>
+              <icons.ChevronDown size={18} color={color.muted} strokeWidth={1.75} />
+            </View>
+          </View>
+        </View>
+      </Pressable>
+
+      <BottomSheetModal
+        ref={bottomSheetModalRef}
+        index={0}
+        snapPoints={["82%"]}
+        enableDynamicSizing={false}
+        onChange={handleSheetChanges}
+        backdropComponent={renderBackdrop}
+        backgroundStyle={{ backgroundColor: color.bg, borderRadius: 0 }}
+        handleIndicatorStyle={{ backgroundColor: color.border, width: 40 }}
+        keyboardBehavior="interactive"
+        keyboardBlurBehavior="restore"
+        android_keyboardInputMode="adjustResize"
+      >
+        <View style={styles.modalContent}>
+          <View style={styles.headerBlock}>
+            <Text style={styles.modalTitle}>Select currency</Text>
+            <Text style={styles.modalSubtitle}>
+              This sets the default money format for the group or expense.
+            </Text>
+          </View>
+
+          <View style={styles.searchCard}>
+            <icons.Search size={18} color={color.muted} strokeWidth={1.75} />
+            <BottomSheetTextInput
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Search by code, name, or symbol"
+              placeholderTextColor={color.muted}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoFocus
+              style={styles.searchInput}
+            />
+            {search.length > 0 ? (
+              <Pressable accessibilityRole="button" hitSlop={8} onPress={() => setSearch("")}>
+                <icons.XCircle size={18} color={color.muted} strokeWidth={1.75} />
+              </Pressable>
+            ) : null}
+          </View>
+
+          <BottomSheetFlatList
+            data={listData}
+            keyExtractor={(item) => item.key}
+            renderItem={renderItem}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.listContent}
+            ListEmptyComponent={
+              <View style={styles.emptyCard}>
+                <Text style={styles.emptyTitle}>No currencies found</Text>
+                <Text style={styles.emptyText}>Try a different code, name, or symbol.</Text>
+              </View>
+            }
+          />
+        </View>
+      </BottomSheetModal>
+    </View>
+  );
+}

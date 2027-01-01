@@ -1,10 +1,10 @@
 import React, { type JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { useUI } from "@/components/ui";
-import type { Group } from "@/types";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import type { Group } from "@/shared/model";
 
 interface GroupRowProps {
   group: Group;

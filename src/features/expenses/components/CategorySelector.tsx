@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { Pressable, ScrollView, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { EXPENSE_CATEGORIES } from "@/types";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { EXPENSE_CATEGORIES } from "@/shared/model";
 import { styles } from "@/features/expenses/utils/styles";
-import type { ExpenseCategory } from "@/types";
+import type { ExpenseCategory } from "@/shared/model";
 
 export function CategorySelector({
   value,

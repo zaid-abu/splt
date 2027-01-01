@@ -1,14 +1,14 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
 import * as Haptics from "expo-haptics";
-import type { ExpenseCategory, SplitMethod, Expense, Group, User, Currency } from "@/types";
+import type { ExpenseCategory, SplitMethod, Expense, Group, User, Currency } from "@/shared/model";
 import {
   calculateEqualShare,
   calculateCustomSum,
   calculatePercentSum,
   generateSplits,
 } from "@/features/expenses/utils/splits";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { uploadReceipt } from "@/services/storage";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { uploadReceipt } from "@/shared/api/storage";
 
 interface UseExpenseFormProps {
   currentUser: User;

@@ -13,7 +13,7 @@ import { useUserActivities } from "@/features/activity/queries/useActivities";
 import { useRecurringExpenses } from "@/features/recurring/queries/useRecurringExpenses";
 import type { Mock } from "jest-mock";
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => ({ currentUser: { id: "me" } }),
 }));
 
@@ -49,7 +49,7 @@ jest.mock("@/features/recurring/queries/useRecurringExpenses", () => ({
   useRecurringExpenses: jest.fn(),
 }));
 
-jest.mock("@/store/useUIStore", () => ({
+jest.mock("@/shared/state/useUIStore", () => ({
   useUIStore: (selector: any) => {
     const store = { preferredCurrency: { code: "USD" } };
     return selector(store);

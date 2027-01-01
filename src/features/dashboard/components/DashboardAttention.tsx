@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { View, Text } from "react-native";
-import { useUI } from "@/components/ui";
-import { HapticButton } from "@/components/ui/HapticButton";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
+import { useUI } from "@/shared/ui";
+import { HapticButton } from "@/shared/ui/primitives/HapticButton";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
 import * as icons from "lucide-react-native";
-import type { User } from "@/types";
+import type { User } from "@/shared/model";
 
 interface DashboardAttentionProps {
   oweUsers: User[];
@@ -24,7 +24,7 @@ export function DashboardAttention({
   onAction,
 }: DashboardAttentionProps): JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   if (owedUsers.length === 0 && oweUsers.length === 0) return <></>;
 

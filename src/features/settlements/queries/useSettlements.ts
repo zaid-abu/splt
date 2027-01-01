@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { queryKeys } from "@/queries/keys";
+import { queryKeys } from "@/shared/query/keys";
 import { settlementsApi } from "@/features/settlements/services/api";
 import type { SettlementMutationInput } from "@/features/money/types";
 

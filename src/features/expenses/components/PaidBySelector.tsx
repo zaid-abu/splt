@@ -1,9 +1,9 @@
 import type { JSX } from "react";
 import { Pressable, ScrollView, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 import { styles } from "@/features/expenses/utils/styles";
-import type { User } from "@/types";
+import type { User } from "@/shared/model";
 
 export function PaidBySelector({
   participants,

@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { AppLoader } from "@/components/ui/AppLoader";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import type { ExpenseSplit } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { AppLoader } from "@/shared/ui/primitives/AppLoader";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { ExpenseSplit } from "@/shared/model";
 
 interface ExpenseSplitBreakdownProps {
   splits: ExpenseSplit[];
@@ -40,7 +40,7 @@ export function ExpenseSplitBreakdown({
   isAppLoading,
 }: ExpenseSplitBreakdownProps): JSX.Element {
   const { color, radius, space } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <>

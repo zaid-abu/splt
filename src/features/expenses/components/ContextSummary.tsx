@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { Pressable, View, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { Card } from "@/components/ui/Card";
-import { GroupIconBadge } from "@/components/ui/GroupIconBadge";
-import { AvatarStack } from "@/components/ui/MemberAvatar";
-import { useUI } from "@/components/ui";
+import { Card } from "@/shared/ui/primitives/Card";
+import { GroupIconBadge } from "@/shared/ui/primitives/GroupIconBadge";
+import { AvatarStack } from "@/shared/ui/primitives/MemberAvatar";
+import { useUI } from "@/shared/ui";
 import { styles } from "@/features/expenses/utils/styles";
-import type { Group, User } from "@/types";
+import type { Group, User } from "@/shared/model";
 
 export function ContextSummary({
   selectedGroup,

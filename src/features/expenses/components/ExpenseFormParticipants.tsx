@@ -4,10 +4,10 @@ import { ScrollView } from "react-native-gesture-handler";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { SectionLabel, useUI } from "@/components/ui";
-import type { User, Group, SplitMethod } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { SectionLabel, useUI } from "@/shared/ui";
+import type { User, Group, SplitMethod } from "@/shared/model";
 
 interface SelectionTabsProps {
   selectionTab: "friends" | "groups";

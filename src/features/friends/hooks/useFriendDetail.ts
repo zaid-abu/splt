@@ -5,7 +5,7 @@ import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import * as Haptics from "expo-haptics";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { useAuth } from "@/context/AppContext";
+import { useAuth } from "@/shared/state/AuthContext";
 import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import {
   useAllFriendships,
@@ -15,10 +15,10 @@ import {
 import { useGroups } from "@/features/groups/queries/useGroups";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
 import * as balancesUtil from "@/features/settlements/utils/balances";
-import { useAppToast } from "@/hooks/useAppToast";
-import { useUIStore } from "@/store/useUIStore";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import type { User } from "@/types";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { useUIStore } from "@/shared/state/useUIStore";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import type { User } from "@/shared/model";
 
 export function useFriendDetail(friendId: string) {
   const router = useRouter();

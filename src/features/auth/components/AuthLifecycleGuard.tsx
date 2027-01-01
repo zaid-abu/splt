@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 
-import { CoralButton } from "@/components/coral/CoralButton";
-import { useCoralColors } from "@/components/coral/useCoral";
-import { useAuth } from "@/context/AppContext";
+import { MaterialButton } from "@/shared/ui/material/MaterialButton";
+import { useMaterialColors } from "@/shared/ui/material/useMaterial";
+import { useAuth } from "@/shared/state/AuthContext";
 import { classifyLifecycleRoute, decideLifecycleRoute } from "@/features/auth/lifecycle";
 import { consumePendingInviteToken } from "@/features/invitations/services/pendingInvite";
 
@@ -15,7 +15,7 @@ export function AuthLifecycleGuard({ children }: { children: ReactNode }) {
   const segments = useSegments();
   const router = useRouter();
   const rootState = useRootNavigationState();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const activationNavigationStarted = useRef(false);
   const routeKind = classifyLifecycleRoute(segments);
   const decision = decideLifecycleRoute(authPhase, segments);
@@ -92,7 +92,7 @@ export function AuthLifecycleGuard({ children }: { children: ReactNode }) {
         >
           {authPhase.message}
         </Text>
-        <CoralButton label="Try again" onPress={() => void refreshAuth()} />
+        <MaterialButton label="Try again" onPress={() => void refreshAuth()} />
       </View>
     );
   }

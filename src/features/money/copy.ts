@@ -1,4 +1,4 @@
-import { CURRENCIES } from "@/types";
+import { CURRENCIES } from "@/shared/model";
 
 import { normalizeSignedMinor } from "./balances";
 import { minorToMajor } from "./splits";

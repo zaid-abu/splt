@@ -9,7 +9,7 @@ import { useUserExpenses } from "@/features/expenses/queries/useExpenses";
 import { useUserSettlements } from "@/features/settlements/queries/useSettlements";
 import type { Mock } from "jest-mock";
 
-jest.mock("@/context/AppContext", () => ({
+jest.mock("@/shared/state/AuthContext", () => ({
   useAuth: () => ({ currentUser: { id: "me" } }),
 }));
 
@@ -30,7 +30,7 @@ jest.mock("@/features/settlements/queries/useSettlements", () => ({
   useUserSettlements: jest.fn(),
 }));
 
-jest.mock("@/store/useUIStore", () => ({
+jest.mock("@/shared/state/useUIStore", () => ({
   useUIStore: (selector: any) => {
     const store = { preferredCurrency: { code: "USD" } };
     return selector(store);

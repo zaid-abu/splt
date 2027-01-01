@@ -2,8 +2,8 @@ import type { JSX } from "react";
 import { View, Pressable, TextInput, ScrollView, Text, ActivityIndicator } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
-import { useUI } from "@/components/ui";
-import { Eyebrow, useCoralColors } from "@/components/coral";
+import { useUI } from "@/shared/ui";
+import { Eyebrow, useMaterialColors } from "@/shared/ui/material";
 
 interface SettlementConfirmationProps {
   showOptional: boolean;
@@ -27,7 +27,7 @@ export function SettlementConfirmation({
   onGroupSelect,
 }: SettlementConfirmationProps): JSX.Element {
   const { color, radius } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <>

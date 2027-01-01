@@ -2,12 +2,12 @@ import type { JSX } from "react";
 import { Pressable, TextInput, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import * as icons from "lucide-react-native";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
 import { Section } from "@/features/expenses/components/Section";
-import { useUI } from "@/components/ui";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { useUI } from "@/shared/ui";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import { styles } from "@/features/expenses/utils/styles";
-import type { User, SplitMethod } from "@/types";
+import type { User, SplitMethod } from "@/shared/model";
 
 export function ParticipantsEditor({
   participants,

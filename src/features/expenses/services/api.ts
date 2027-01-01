@@ -1,6 +1,6 @@
-import { supabase } from "@/services/supabase/client";
-import type { Expense } from "@/types";
-import { mapExpense, type ExpenseRow } from "@/services/api/mappers";
+import { supabase } from "@/shared/api/supabase/client";
+import type { Expense } from "@/shared/model";
+import { mapExpense, type ExpenseRow } from "@/shared/api/mappers";
 import type { ExpenseMutationInput, ReceiptMimeType } from "@/features/money/types";
 
 const expenseSelect = "*, paidByUser:users!paid_by(*), splits:expense_splits(*, user:users(*))";

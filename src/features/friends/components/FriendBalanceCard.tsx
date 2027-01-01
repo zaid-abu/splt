@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { BalanceHero, useCoralColors } from "@/components/coral";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { BalanceHero, useMaterialColors } from "@/shared/ui/material";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 interface FriendBalanceCardProps {
@@ -21,7 +21,7 @@ export function FriendBalanceCard({
   lastActivityCopy,
   currencyCode,
 }: FriendBalanceCardProps): React.JSX.Element {
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <Animated.View

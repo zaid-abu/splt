@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { View, Pressable, Text } from "react-native";
 import { PieChart } from "react-native-gifted-charts";
-import { EXPENSE_CATEGORIES, ExpenseCategory } from "@/types";
-import { formatAmount } from "@/components/ui/AmountDisplay";
+import { EXPENSE_CATEGORIES, ExpenseCategory } from "@/shared/model";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
 import * as icons from "lucide-react-native";
 import * as Haptics from "expo-haptics";
-import { useUI } from "@/components/ui";
+import { useUI } from "@/shared/ui";
 
 interface Props {
   data: { category: ExpenseCategory; amount: number }[];

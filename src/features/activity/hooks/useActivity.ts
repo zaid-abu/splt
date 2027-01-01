@@ -2,10 +2,10 @@ import { useMemo, useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUserActivities } from "@/features/activity/queries/useActivities";
 import { useRecurringExpenses } from "@/features/recurring/queries/useRecurringExpenses";
-import { useAuth } from "@/context/AppContext";
-import { useUIStore } from "@/store/useUIStore";
-import { useDebouncedSearch } from "@/hooks/useDebouncedSearch";
-import type { Activity, ActivityFilterType, RecurringExpense } from "@/types";
+import { useAuth } from "@/shared/state/AuthContext";
+import { useUIStore } from "@/shared/state/useUIStore";
+import { useDebouncedSearch } from "@/shared/hooks/useDebouncedSearch";
+import type { Activity, ActivityFilterType, RecurringExpense } from "@/shared/model";
 
 export type ActivityTab = "timeline" | "upcoming";
 

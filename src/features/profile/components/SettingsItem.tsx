@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { View, Pressable, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { useUI } from "@/components/ui";
+import { useUI } from "@/shared/ui";
 
 interface SettingsItemProps {
   icon?: keyof typeof icons;

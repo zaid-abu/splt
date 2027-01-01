@@ -1,12 +1,12 @@
 import type { JSX } from "react";
 import { View, Text } from "react-native";
 import * as icons from "lucide-react-native";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { formatActivityDate } from "@/utils/date";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import type { Expense, User } from "@/types";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { formatActivityDate } from "@/shared/lib/date";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import type { Expense, User } from "@/shared/model";
 
 function EmptyIconShell({ icon: Icon }: { icon: any }): JSX.Element {
   const { color, radius } = useUI();
@@ -47,7 +47,7 @@ export function GroupTransactions({
   onExpensePress,
 }: GroupTransactionsProps): JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { UsersService } from "@/services/api/users";
-import { queryKeys } from "@/queries/keys";
+import { UsersService } from "@/features/users/api/users";
+import { queryKeys } from "@/shared/query/keys";
 
 export function useSearchUsers(query: string, currentUserId: string) {
   return useQuery({

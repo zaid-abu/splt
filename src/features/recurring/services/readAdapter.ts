@@ -1,5 +1,5 @@
 import type { Href } from "expo-router";
-import type { RecurringExpense, RecurringOccurrence } from "@/types";
+import type { RecurringExpense, RecurringOccurrence } from "@/shared/model";
 
 export interface ScheduleReadItem {
   id: string;

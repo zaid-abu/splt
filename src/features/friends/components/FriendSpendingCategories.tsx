@@ -1,10 +1,10 @@
 import { View, Text } from "react-native";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { useUI } from "@/components/ui";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { useUI } from "@/shared/ui";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { EXPENSE_CATEGORIES } from "@/types";
+import { EXPENSE_CATEGORIES } from "@/shared/model";
 
 interface CategorySpendingItem {
   cat: string;
@@ -25,7 +25,7 @@ export function FriendSpendingCategories({
   currencyCode,
 }: FriendSpendingCategoriesProps): React.JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <Animated.View

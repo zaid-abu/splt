@@ -1,11 +1,11 @@
 import { View, Pressable, Text } from "react-native";
 import { useRouter } from "expo-router";
 import * as icons from "lucide-react-native";
-import { AppUserAvatar } from "@/components/ui/MemberAvatar";
-import { formatAmount } from "@/components/ui/AmountDisplay";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { useUI } from "@/components/ui";
-import type { Friendship } from "@/types";
+import { AppUserAvatar } from "@/shared/ui/primitives/MemberAvatar";
+import { formatAmount } from "@/shared/ui/primitives/AmountDisplay";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { useUI } from "@/shared/ui";
+import type { Friendship } from "@/shared/model";
 import type { FriendListItem } from "@/features/friends/hooks/useFriendsList";
 
 interface FriendsRequestsProps {
@@ -24,7 +24,7 @@ export function FriendsRequests({
   currencyCode,
 }: FriendsRequestsProps): React.JSX.Element {
   const { color, space } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
   const router = useRouter();
 
   const itemCount = pendingRequests.length + (topBalanceAction ? 1 : 0);

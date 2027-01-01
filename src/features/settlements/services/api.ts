@@ -1,6 +1,6 @@
-import { supabase } from "@/services/supabase/client";
-import type { Settlement } from "@/types";
-import { mapSettlement, type SettlementRow } from "@/services/api/mappers";
+import { supabase } from "@/shared/api/supabase/client";
+import type { Settlement } from "@/shared/model";
+import { mapSettlement, type SettlementRow } from "@/shared/api/mappers";
 import type { SettlementMutationInput } from "@/features/money/types";
 
 const settlementSelect = "*, fromUser:users!from_user_id(*), toUser:users!to_user_id(*)";

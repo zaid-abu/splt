@@ -1,7 +1,7 @@
-import { supabase } from "@/services/supabase/client";
-import type { Tables } from "@/services/supabase/database.types";
-import type { Friendship } from "@/types";
-import { mapUser } from "@/services/api/mappers";
+import { supabase } from "@/shared/api/supabase/client";
+import type { Tables } from "@/shared/api/supabase/database.types";
+import type { Friendship } from "@/shared/model";
+import { mapUser } from "@/shared/api/mappers";
 
 export type FriendshipAction = "request" | "accept" | "decline" | "remove" | "block" | "unblock";
 

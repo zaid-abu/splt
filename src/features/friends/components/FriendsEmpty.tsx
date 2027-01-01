@@ -1,8 +1,8 @@
 import { View, Pressable, Text } from "react-native";
 import { useRouter } from "expo-router";
 import * as icons from "lucide-react-native";
-import { EmptyState, useUI } from "@/components/ui";
-import { ListRowSkeleton } from "@/components/ui/Skeleton";
+import { EmptyState, useUI } from "@/shared/ui";
+import { ListRowSkeleton } from "@/shared/ui/primitives/Skeleton";
 
 interface FriendsEmptyProps {
   isLoading: boolean;

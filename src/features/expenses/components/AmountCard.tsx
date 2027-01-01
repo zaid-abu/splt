@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { TextInput, View, Text } from "react-native";
-import { CategoryIconBadge } from "@/components/ui/CategoryIconBadge";
-import { Card } from "@/components/ui/Card";
-import { useUI } from "@/components/ui";
+import { CategoryIconBadge } from "@/shared/ui/primitives/CategoryIconBadge";
+import { Card } from "@/shared/ui/primitives/Card";
+import { useUI } from "@/shared/ui";
 import { styles } from "@/features/expenses/utils/styles";
-import type { ExpenseCategory } from "@/types";
+import type { ExpenseCategory } from "@/shared/model";
 
 export function AmountCard({
   amount,

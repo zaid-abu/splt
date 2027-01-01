@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { View, Switch } from "react-native";
 import { Moon, DollarSign } from "lucide-react-native";
-import { useUI } from "@/components/ui";
-import { MoneyRow, Eyebrow, useCoralColors } from "@/components/coral";
-import { CurrencySelector } from "@/components/forms/CurrencySelector";
-import type { Currency } from "@/types";
+import { useUI } from "@/shared/ui";
+import { MoneyRow, Eyebrow, useMaterialColors } from "@/shared/ui/material";
+import { CurrencySelector } from "@/shared/ui/forms/CurrencySelector";
+import type { Currency } from "@/shared/model";
 
 interface ProfilePreferencesProps {
   isDarkMode: boolean;
@@ -20,7 +20,7 @@ export function ProfilePreferences({
   onCurrencyChange,
 }: ProfilePreferencesProps): JSX.Element {
   const { color } = useUI();
-  const coral = useCoralColors();
+  const coral = useMaterialColors();
 
   return (
     <View style={{ marginBottom: 28 }}>
